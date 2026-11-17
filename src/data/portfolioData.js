@@ -1,7 +1,9 @@
-import masterCv from '../../Saad_Abs_CV_Master (1).pdf';
-import aiCv from '../../Saad_Abs_CV_AI_Engineering (1).pdf';
-import dataCv from '../../Saad_Abs_CV_Data_Cloud_Engineering (1).pdf';
-import softwareCv from '../../Saad_Abs_CV_Software_Digital_Transformation (1).pdf';
+import fullEn from '../../Saad_Abs_CV_Data_AI_Software_Development_EN.pdf';
+import fullFr from '../../Saad_Abs_CV_Data_AI_Developpement_FR.pdf';
+import dataEn from '../../Saad_Abs_CV_Data_AI_EN.pdf';
+import dataFr from '../../Saad_Abs_CV_Data_AI_FR.pdf';
+import softwareEn from '../../Saad_Abs_CV_Software_Digital_Transformation_EN.pdf';
+import softwareFr from '../../cv soft td fr.pdf';
 
 export const personal = {
   name: 'Saad Abs',
@@ -350,6 +352,29 @@ export const projects = [
     ],
     stack: ['C', 'File handling', 'Reservation logic'],
   },
+  {
+    id: 'jenkins',
+    title: 'Jenkins Pipeline Workshop',
+    subtitle: 'A delivery pipeline that earns its green light.',
+    categories: ['Software'],
+    type: 'DEVOPS · CONTINUOUS INTEGRATION',
+    color: 'blue',
+    visual: 'planning',
+    role: 'Workshop project',
+    tags: ['Jenkins', 'GitHub', 'Python', 'Linux'],
+    description:
+      'A Jenkins workshop connecting a shared controller, student agents, parallel tests and gated delivery.',
+    problem:
+      'A build should only move toward delivery when its tests pass, including tests distributed across multiple agents.',
+    contribution:
+      'Set up a shared Jenkins controller and student agents, with a GitHub pipeline, parallel test execution and delivery blocked when tests fail.',
+    details: [
+      'Connect GitHub source to a Jenkins pipeline.',
+      'Distribute parallel tests across student agents.',
+      'Stop delivery when a test fails.',
+    ],
+    stack: ['Jenkins', 'GitHub', 'Python', 'Linux', 'CI/CD'],
+  },
 ];
 
 export const expertise = [
@@ -417,61 +442,96 @@ export const expertise = [
       'MySQL',
       'SQLAlchemy',
     ],
-    foundations: [
-      'JWT / RBAC',
-      'UML',
-      'Agile / Scrum',
-      'Process mapping',
-      'CI/CD',
-      'GitHub Actions',
-    ],
+    foundations: ['JWT / RBAC', 'UML', 'Agile / Scrum', 'Process mapping', 'CI/CD', 'Jenkins'],
     projectIds: ['lms', 'odoo', 'savoirexpert'],
   },
 ];
 
-export const resumes = [
+export const resumeProfiles = [
   {
-    id: 'master',
+    id: 'full',
     number: '01',
-    name: 'The full picture',
-    label: 'COMPLETE PROFILE',
-    description: 'My experience, education, and projects across all three disciplines.',
-    url: masterCv,
-    filename: 'Saad-Abs-CV.pdf',
-    pages: '2 pages',
-    color: 'forest',
-  },
-  {
-    id: 'ai',
-    number: '02',
-    name: 'AI & Machine Learning',
-    label: 'AI ENGINEERING',
-    description: 'Computer vision, semantic search, RAG, and generative models.',
-    url: aiCv,
-    filename: 'Saad-Abs-CV-AI-Engineering.pdf',
-    pages: '1 page',
+    name: 'Data, AI & Development',
+    label: 'THE CONNECTED PROFILE',
+    description: 'From data pipelines and AI models to the applications people use.',
     color: 'blue',
   },
   {
     id: 'data',
-    number: '03',
-    name: 'Data & Cloud',
-    label: 'DATA ENGINEERING',
-    description: 'Data pipelines, Python / SQL, and Azure cloud applications.',
-    url: dataCv,
-    filename: 'Saad-Abs-CV-Data-Cloud.pdf',
-    pages: '1 page',
+    number: '02',
+    name: 'Data & AI',
+    label: 'MODELS, MEANING & DATA',
+    description: 'Python, SQL, ETL, machine learning and generative AI.',
     color: 'mint',
   },
   {
     id: 'software',
-    number: '04',
+    number: '03',
     name: 'Software & Transformation',
-    label: 'SOFTWARE ENGINEERING',
-    description: 'Full-stack applications, business workflows, and automation.',
-    url: softwareCv,
-    filename: 'Saad-Abs-CV-Software.pdf',
-    pages: '1 page',
+    label: 'SYSTEMS THAT WORK',
+    description: 'Business applications, ERP workflows, cloud integration and DevOps.',
     color: 'sand',
+  },
+];
+export const resumes = [
+  {
+    id: 'full-en',
+    group: 'full',
+    name: 'Data, AI & Development',
+    language: 'English',
+    code: 'EN',
+    url: fullEn,
+    filename: 'Saad-Abs-CV-Full-EN.pdf',
+    pages: '1 page',
+  },
+  {
+    id: 'full-fr',
+    group: 'full',
+    name: 'Data, AI & Development',
+    language: 'Français',
+    code: 'FR',
+    url: fullFr,
+    filename: 'Saad-Abs-CV-Complet-FR.pdf',
+    pages: '1 page',
+  },
+  {
+    id: 'data-en',
+    group: 'data',
+    name: 'Data & AI',
+    language: 'English',
+    code: 'EN',
+    url: dataEn,
+    filename: 'Saad-Abs-CV-Data-AI-EN.pdf',
+    pages: '1 page',
+  },
+  {
+    id: 'data-fr',
+    group: 'data',
+    name: 'Data & AI',
+    language: 'Français',
+    code: 'FR',
+    url: dataFr,
+    filename: 'Saad-Abs-CV-Data-IA-FR.pdf',
+    pages: '1 page',
+  },
+  {
+    id: 'software-en',
+    group: 'software',
+    name: 'Software & Transformation',
+    language: 'English',
+    code: 'EN',
+    url: softwareEn,
+    filename: 'Saad-Abs-CV-Software-EN.pdf',
+    pages: '1 page',
+  },
+  {
+    id: 'software-fr',
+    group: 'software',
+    name: 'Software & Transformation',
+    language: 'Français',
+    code: 'FR',
+    url: softwareFr,
+    filename: 'Saad-Abs-CV-Logiciel-FR.pdf',
+    pages: '1 page',
   },
 ];

@@ -19,11 +19,9 @@ export default function ProfileIntro() {
         <Reveal className="profile-heading">
           <span className="eyebrow">HI, I’M SAAD ABS.</span>
           <h2 id="profile-title">
-            An engineer.
+            There’s a person
             <br />
-            <em>A curious human.</em>
-            <br />
-            Still becoming.
+            <em>behind the pixels.</em>
           </h2>
           <div className="profile-socials">
             <a href={personal.github} target="_blank" rel="noreferrer">
@@ -55,7 +53,7 @@ export default function ProfileIntro() {
             </div>
             <div>
               <dt>EXPECTED GRADUATION</dt>
-              <dd>September 2027</dd>
+              <dd>July 2027</dd>
             </div>
             <div>
               <dt>MY FOCUS</dt>

@@ -1,70 +1,46 @@
-# Saad Abs — Portfolio
+# Saad Abs — Personal Studio
 
-A personal portfolio for AI, data, cloud, and software engineering. Built with React, Vite, GSAP, Three.js, and Lucide icons. The visual direction combines near-black, electric lime, silver, and soft violet with oversized Syne typography.
+A personal engineering portfolio built with React, Vite, GSAP and Lucide. The November 2026 design uses warm ivory, lake blue, translucent surfaces, Fraunces typography and a photographic landscape. It follows the references supplied in `insiprations/`.
 
 Live site: https://abs-saad.netlify.app/
 
-## Local development
+## Development
 
 ```sh
 npm ci
 npm run dev
-```
-
-```sh
 npm run build
 npm run preview
+npm run format:check
 ```
 
-## Updating the portfolio
+## Content and design
 
-- `src/data/portfolioData.js`: project case studies, verified source links, skills, contact details, and the four CV imports. Project counts are calculated automatically.
-- `src/data/caseStudies.js`: deeper engineering walkthroughs for FindUrWay, the LMS, and Darija OCR. Shareable URLs use `?project=findurway`, `?project=lms`, or `?project=darija`.
-- `public/projects/`: original project evidence. The LMS welcome/sign-in screenshots were captured from the existing local `LMS_project/frontend` application without authenticating. The OCR input is copied from `MoroccanDarijaOCR/images/test.png`; it is an input artifact, not model output. Concept illustrations remain explicitly labeled.
-- `src/features/hero/HeroSection.jsx`: the introduction and interactive discipline selector.
-- `src/components/ChromeSculpture.jsx`: the lazy-loaded WebGL sculpture, three forms, desktop mouse parallax, drag rotation, keyboard controls, and CSS fallback.
-- `src/components/ScrollEffects.jsx`: GSAP entrance effects, scroll-driven text, and layered project cards. Layout changes refresh scroll positions.
-- `src/components/MotionProvider.jsx`: system reduced-motion preferences and the visitor's motion toggle.
-- `src/features/about/AboutSection.jsx`: biography, internships, and education.
-- `src/features/projects/components/ProjectVisual.jsx`: original concept illustrations, labeled as illustrations rather than product screenshots.
-- `src/features/resume/ResumeSection.jsx`: CV previews and downloads with readable filenames.
-- `src/index.css`: palette, typography, responsive layouts, and motion.
-- `public/`: favicon, social sharing preview, sitemap, and robots file.
+- `src/data/portfolioData.js`: 15 projects, skills, contact information, three CV profiles and six English/French PDF imports. The new PDFs remain unmodified in the repository root.
+- `src/data/caseStudies.js`: deeper engineering walkthroughs and original project evidence. Direct links use `?project=findurway`, `?project=lms`, etc.
+- `src/features/hero/HeroSection.jsx`: atmospheric introduction and floating project previews.
+- `src/features/projects/components/ProjectGallery.jsx`: four featured projects with reversible CSS depth transitions, swipe, arrow buttons, keyboard navigation and bookmarks. The full index retains search, filters and comparison.
+- `src/features/resume/ResumeSection.jsx`: three expanding folders, each containing English and French downloads and previews.
+- `src/components/StudioEffects.jsx`: entrances, scroll parallax and offscreen animation pausing. `MotionProvider.jsx` handles system preferences and the motion toggle.
+- `src/studio.css`: the current visual system, layered over the shared component styles in `src/index.css`.
+- `src/studio-fonts.css` and `public/fonts/`: locally hosted fonts, with their original SIL Open Font Licenses.
+- `docs/studio-design.md`: design rationale, source CV notes and the landscape prompt/provenance.
 
-The four supplied CV PDFs are imported from the project root and bundled by Vite. Replace a PDF and update its import in the data file when a new version is ready. The previous CV has been removed.
+Expected graduation is July 2027, as stated in the six replacement CVs. The Jenkins workshop is taken from the updated software CV. Personal and team contributions remain distinguished.
 
-Contact uses working email links and a copy-email action. It does not claim to send messages from an unconnected form.
-
-## Automatic Netlify deployment
-
-The existing Netlify project is connected to `saadas09/final-portfolio`, production branch `main`. `netlify.toml` specifies `npm run build` and the `dist` publish directory.
-
-Commit and push reviewed changes to `main` to trigger a new deployment. Saving local files alone does not publish them. Confirm the latest deployment succeeds in Netlify after pushing.
+The landscape has a 70 KB desktop WebP and a 17 KB mobile WebP. The current app does not load Three.js or create a WebGL canvas. Project dialogs load on demand; project images load lazily. Native vertical scrolling is preserved over the gallery. Motion can be paused, and reduced-motion mode makes navigation immediate. Historic sculpture and stacking components remain in the source history but are not used by the current page.
 
 ## Browser verification
 
-With Python, Playwright, and Google Chrome installed, start the local Vite server, then run:
+With Python 3.13, Playwright and Google Chrome installed, run these against the local server:
 
 ```sh
-python scripts/check_portfolio.py
+py -3.13 scripts/check_studio.py
+py -3.13 scripts/check_studio_motion.py
 ```
 
-To verify a production preview or the live site:
+Either script accepts a URL argument for a production preview or live deployment. The current checks cover all 15 project dialogs, keyboard/focus behavior, all six PDF contents and downloads, mobile navigation, nine viewport widths (320–1920), touch swipes, native vertical scrolling, animation transitions, offscreen pausing and reduced motion. Screenshots are saved under the ignored `.qa/studio/` directory. Earlier `check_*` scripts describe previous designs and are retained as historical checks.
 
-```sh
-python scripts/check_portfolio.py https://abs-saad.netlify.app/
-```
+## Automatic deployment
 
-The browser checks exercise all 14 project dialogs, filtering, focus restoration, keyboard controls, mobile navigation, four actual PDF downloads, copy email, 3D controls, animated layouts, the motion toggle, WebGL fallback, and text/viewport overflow at nine widths from 320 to 1920 pixels. Screenshots and the verification summary go to the git-ignored `.qa` directory.
-
-The page introduces Saad before the selected work, followed by experience, expertise, CVs and contact. The featured projects use native scrolling with sticky cards and reversible depth transitions; reduced-motion mode displays a regular list. Each featured project names Saad’s contribution, and internship entries link directly to their case studies.
-
-Three.js loads after the initial paint during an idle callback. Its animation loop stops offscreen, in hidden tabs, and when motion is paused. Small screens and devices reporting four or fewer CPU cores use lighter geometry and a 30 fps rendering cap. Data-saver and 2G connections skip the renderer entirely. Devices without WebGL retain a CSS sculpture and all portfolio content. Detailed project dialogs load on demand. Fonts are served locally with swap rendering; their SIL Open Font Licenses are in `public/fonts/`. The font files came from the Google Fonts CSS API and the licenses from the official `google/fonts` repository.
-
-Run `python scripts/check_project_stack.py` for stacking, focus access, and motion preference checks. Run a production preview on port 4173, then `python scripts/check_personal_portfolio.py` to verify personal context, experience links, deferred dialog loading, stopped/resumed WebGL drawing, data-saver behavior, and responsive layouts. These are browser checks, not field performance scores. Project covers illustrate the product workflow; real evidence remains in the case studies.
-
-`public/projects/art/*-product.webp` contains four optimized product-interface illustrations. Current prompts and provenance are in `docs/product-artwork.md`. The earlier abstract cover prompts are archived in `docs/artwork.md`.
-
-`ProjectExplorer.jsx` adds technology search, category filters, random discovery, local bookmarks, comparison, and copyable shortlists. Bookmarks use the `saad-project-shortlist` localStorage key and fall back to in-memory state when storage is unavailable. Run `python scripts/check_gallery.py` to verify these flows.
-
-Expertise changes animate the panel and its contents with GSAP, including rapid switching and keyboard navigation. The selected discipline changes the panel accent. Pausing motion or requesting reduced motion makes the update immediate. `python scripts/check_enhancements.py` checks these transitions, direct case-study links, clipboard sharing, and evidence images.
+Netlify is connected to `saadas09/final-portfolio`, branch `main`. `netlify.toml` runs `npm run build` and publishes `dist`. Commit and push changes to trigger deployment; saving files locally does not publish them. Hashed build assets use immutable caching, while fonts are cached for one day. New PDF contents receive new Vite filenames automatically.

@@ -37,12 +37,10 @@ export default function Navbar() {
           aria-label="Saad Abs, home"
           onClick={() => setOpen(false)}
         >
-          s<span className="logo-star">✳</span>a
-          <span className="wordmark-note">
-            SAAD ABS
-            <br />
-            ENGINEERING & EXPLORATION
+          <span className="studio-mark">
+            s<span>✳</span>
           </span>
+          <span className="wordmark-note">saad.abs</span>
         </a>
         <nav
           id="main-navigation"

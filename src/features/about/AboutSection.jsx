@@ -24,7 +24,7 @@ const journey = [
     name: 'ENSA Al Hoceima',
     title: 'Engineering · Digital Transformation & AI',
     description:
-      'Software engineering, artificial intelligence, and data systems. Expected graduation: September 2027.',
+      'Software engineering, artificial intelligence, and data systems. Expected graduation: July 2027.',
     label: 'EDUCATION',
   },
 ];

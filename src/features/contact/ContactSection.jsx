@@ -28,9 +28,9 @@ export default function ContactSection() {
           </div>
           <div className="contact-main">
             <h2>
-              Let’s make
+              A new chapter
               <br />
-              <em>it matter.</em>
+              <em>starts with hello.</em>
             </h2>
             <a
               className="contact-arrow"

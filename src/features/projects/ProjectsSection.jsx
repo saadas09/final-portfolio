@@ -1,20 +1,11 @@
-import { Fragment, useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowDown, ArrowUpRight, Plus, Minus, Bookmark } from 'lucide-react';
 import { projects } from '../../data/portfolioData';
-import ProjectEvidence from './components/ProjectEvidence';
+import ProjectGallery from './components/ProjectGallery';
 import ProjectDialog from './components/ProjectDialog';
 import Reveal from '../../components/Reveal';
 import ProjectExplorer from './components/ProjectExplorer';
-import useProjectStack from './useProjectStack';
-const contributions = [
-  'Co-developed semantic matching and daily job-data ingestion.',
-  'Built the React / FastAPI platform and five-role access system.',
-  'Contributed preprocessing, CRNN recognition, and CER / WER evaluation.',
-  'Built the document retrieval and context-grounded answer workflow.',
-];
 export default function ProjectsSection() {
-  const stackRef = useRef(null);
-  useProjectStack(stackRef);
   const [selected, setSelected] = useState(
     () =>
       projects.find((p) => p.id === new URLSearchParams(window.location.search).get('project')) ||
@@ -33,7 +24,7 @@ export default function ProjectsSection() {
     try {
       const value = JSON.parse(localStorage.getItem('saad-project-shortlist') || '[]');
       return Array.isArray(value)
-        ? value.filter((id) => projects.some((p) => p.id === id)).slice(0, 14)
+        ? value.filter((id) => projects.some((p) => p.id === id)).slice(0, projects.length)
         : [];
     } catch {
       return [];
@@ -58,9 +49,9 @@ export default function ProjectsSection() {
           </div>
           <div className="work-heading">
             <h2>
-              Selected
+              A few things
               <br />
-              <em>work.</em>
+              <em>from my world.</em>
               <sup>(04)</sup>
             </h2>
             <p>
@@ -73,70 +64,7 @@ export default function ProjectsSection() {
             </p>
           </div>
         </Reveal>
-        <div className="stack-intro">
-          <span>FOUR PROJECTS. FOUR DIFFERENT WORLDS.</span>
-          <span>
-            SCROLL TO EXPLORE <ArrowDown size={14} />
-          </span>
-        </div>
-        <div className="featured-stack art-gallery" ref={stackRef}>
-          {projects.slice(0, 4).map((project, i) => (
-            <Fragment key={project.id}>
-              <span className="stack-anchor" aria-hidden="true" />
-              <article
-                className={`feature-card feature-${project.visual}`}
-                style={{ '--card-index': i }}
-              >
-                <div className="feature-surface">
-                  <div className="feature-info">
-                    <div className="feature-top">
-                      <span>EXPLORATION / 0{i + 1}</span>
-                      <span>{project.role}</span>
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="feature-credit">
-                      <span>MY ROLE</span>
-                      <p>{contributions[i]}</p>
-                    </div>
-                    <div className="tag-list">
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                    <button
-                      className="project-open"
-                      onClick={() => setSelected(project)}
-                      aria-label={`Explore ${project.title}`}
-                    >
-                      <span>{project.title}</span>
-                      <ArrowUpRight size={25} />
-                    </button>
-                  </div>
-                  <div className="feature-art">
-                    <ProjectEvidence project={project} />
-                    <span className="visual-caption">{project.title.toUpperCase()}</span>
-                    <button
-                      className="art-bookmark"
-                      aria-label={`${saved.includes(project.id) ? 'Unsave' : 'Save'} featured ${project.title}`}
-                      aria-pressed={saved.includes(project.id)}
-                      onClick={() => toggleSave(project.id)}
-                    >
-                      <Bookmark
-                        size={18}
-                        fill={saved.includes(project.id) ? 'currentColor' : 'none'}
-                      />
-                      <span>{saved.includes(project.id) ? 'Saved' : 'Save'}</span>
-                    </button>
-                    <span className="art-number" aria-hidden="true">
-                      0{i + 1}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            </Fragment>
-          ))}
-        </div>
+        <ProjectGallery onOpen={setSelected} saved={saved} toggleSave={toggleSave} />
         {saved.length > 0 && (
           <button
             className="collection-shortcut"
