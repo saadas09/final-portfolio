@@ -15,9 +15,28 @@ export default function ProjectGallery({ onOpen, saved, toggleSave }) {
   const swiped = useRef(false);
   const stage = useRef(null);
   const keyboardMove = useRef(false);
+  const wheelLock = useRef(0);
+  const wheelAmount = useRef(0);
+  const [drag, setDrag] = useState(0);
   const featured = projects.slice(0, 4);
   const move = (direction) =>
     setActive((value) => (value + direction + featured.length) % featured.length);
+  useEffect(() => {
+    const element = stage.current;
+    const onWheel = (event) => {
+      if (Math.abs(event.deltaX) < Math.abs(event.deltaY) && !event.shiftKey) return;
+      event.preventDefault();
+      if (Date.now() - wheelLock.current < 650) return;
+      wheelAmount.current += event.deltaX || event.deltaY;
+      if (Math.abs(wheelAmount.current) > 35) {
+        move(wheelAmount.current > 0 ? 1 : -1);
+        wheelLock.current = Date.now();
+        wheelAmount.current = 0;
+      }
+    };
+    element.addEventListener('wheel', onWheel, { passive: false });
+    return () => element.removeEventListener('wheel', onWheel);
+  }, []);
   useEffect(() => {
     if (keyboardMove.current) {
       stage.current.querySelector('.is-active .gallery-cover')?.focus({ preventScroll: true });
@@ -32,7 +51,11 @@ export default function ProjectGallery({ onOpen, saved, toggleSave }) {
       aria-roledescription="carousel"
     >
       <div
-        className="gallery-stage"
+        className={`gallery-stage ${drag ? 'is-dragging' : ''}`}
+        tabIndex={0}
+        aria-label="Drag to browse projects, or use left and right arrow keys"
+        style={{ '--drag': `${drag}px` }}
+        onDragStart={(event) => event.preventDefault()}
         ref={stage}
         onKeyDown={(event) => {
           if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -42,22 +65,45 @@ export default function ProjectGallery({ onOpen, saved, toggleSave }) {
           }
         }}
         onPointerDown={(event) => {
-          start.current = { x: event.clientX, y: event.clientY };
+          if (event.button !== 0) return;
+          start.current = { x: event.clientX, y: event.clientY, target: event.target };
           swiped.current = false;
+        }}
+        onPointerMove={(event) => {
+          const point = start.current;
+          if (!point) return;
+          const dx = event.clientX - point.x;
+          const dy = event.clientY - point.y;
+          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            swiped.current = true;
+            stage.current.setPointerCapture(event.pointerId);
+            setDrag(Math.max(-220, Math.min(220, dx * 0.65)));
+          }
         }}
         onPointerUp={(event) => {
           const point = start.current;
           start.current = null;
+          setDrag(0);
+          if (stage.current.hasPointerCapture(event.pointerId))
+            stage.current.releasePointerCapture(event.pointerId);
           if (!point) return;
           const dx = event.clientX - point.x,
             dy = event.clientY - point.y;
-          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
             swiped.current = true;
             move(dx < 0 ? 1 : -1);
           }
         }}
         onPointerCancel={() => {
           start.current = null;
+          setDrag(0);
+        }}
+        onClickCapture={(event) => {
+          if (swiped.current) {
+            event.preventDefault();
+            event.stopPropagation();
+            swiped.current = false;
+          }
         }}
       >
         {featured.map((project, index) => {
@@ -144,7 +190,8 @@ export default function ProjectGallery({ onOpen, saved, toggleSave }) {
         </button>
       </div>
       <p className="gallery-caption" aria-live="polite">
-        <span>0{active + 1} / 04</span> {featured[active].title} <span>DRAG OR USE THE ARROWS</span>
+        <span>0{active + 1} / 04</span> {featured[active].title}{' '}
+        <span>DRAG · SCROLL ↔ · ARROW KEYS</span>
       </p>
     </div>
   );
