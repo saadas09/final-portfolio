@@ -1,0 +1,208 @@
+.editorial-navigation {
+  position: static;
+  pointer-events: none;
+}
+.editorial-navigation .editorial-menu-trigger {
+  position: fixed;
+  z-index: 90;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(22px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 8px 4px;
+  pointer-events: auto;
+  color: #fff;
+  mix-blend-mode: difference;
+  font: 500 12px var(--body);
+  letter-spacing: 0.04em;
+}
+.editorial-menu-lines {
+  width: 27px;
+  display: grid;
+  gap: 6px;
+}
+.editorial-menu-lines i {
+  height: 1px;
+  width: 27px;
+  background: currentColor;
+  transition: width 200ms;
+}
+.editorial-menu-lines i:last-child {
+  width: 18px;
+  justify-self: end;
+}
+.editorial-menu-trigger:hover .editorial-menu-lines i:last-child {
+  width: 27px;
+}
+.editorial-navigation .editorial-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(22px, 4vw, 64px);
+  border: 0;
+  border-radius: 0;
+  color: #e2e3e4;
+  background: #17191a;
+  overflow: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 140ms,
+    transform 140ms,
+    overlay 140ms allow-discrete,
+    display 140ms allow-discrete;
+}
+.editorial-menu[open] {
+  opacity: 1;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  animation: editorial-menu-enter 240ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+.editorial-menu::backdrop {
+  background: #17191a;
+  opacity: 0;
+  transition:
+    opacity 140ms,
+    overlay 140ms allow-discrete,
+    display 140ms allow-discrete;
+}
+.editorial-menu[open]::backdrop {
+  opacity: 1;
+}
+.editorial-menu-top,
+.editorial-menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font: 400 12px var(--body);
+  color: #a6aaad;
+}
+.editorial-menu-top {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #aeb2b52b;
+}
+.editorial-menu-close {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 44px;
+  color: #eceeef;
+}
+.editorial-menu-close > span {
+  font: 300 32px var(--body);
+}
+.editorial-menu-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  align-items: center;
+  gap: 8vw;
+  padding-block: 32px;
+}
+.editorial-menu-aside {
+  align-self: end;
+  font: 400 clamp(18px, 2.3vw, 34px)/1.35 var(--body);
+  letter-spacing: -0.035em;
+  color: #959b9f;
+}
+.editorial-menu-links {
+  display: grid;
+}
+.editorial-menu-links > a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 7px 0;
+  border-bottom: 1px solid #aeb2b526;
+  color: #cdd0d2;
+  font: 400 clamp(30px, 4.5vw, 68px)/1.12 var(--body);
+  letter-spacing: -0.055em;
+  transition:
+    color 180ms,
+    padding-left 220ms;
+}
+.editorial-menu[open] .editorial-menu-links > a {
+  animation: editorial-link-enter 260ms calc(30ms + var(--link-delay)) both;
+}
+.editorial-menu-links > a:hover,
+.editorial-menu-links > a[aria-current] {
+  color: #fff;
+  padding-left: 10px;
+}
+.editorial-link-caption {
+  font: 400 11px var(--body);
+  letter-spacing: 0;
+  color: #90989d;
+}
+.editorial-menu-bottom {
+  border-top: 1px solid #aeb2b52b;
+  padding-top: 20px;
+}
+.editorial-navigation :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+@keyframes editorial-menu-enter {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes editorial-link-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 700px) {
+  .editorial-menu-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .editorial-menu-aside {
+    display: none;
+  }
+  .editorial-menu-links > a {
+    font-size: clamp(30px, 8vw, 48px);
+    padding-block: 10px;
+  }
+  .editorial-menu-trigger > span:first-child {
+    font-size: 11px;
+  }
+}
+@media (max-height: 560px) and (min-width: 701px) {
+  .editorial-menu-links > a {
+    font-size: 28px;
+    padding-block: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-navigation *,
+  .editorial-navigation *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-motion='off'] .editorial-navigation * {
+  animation: none;
+  transition: none;
+}

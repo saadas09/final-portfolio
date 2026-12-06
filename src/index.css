@@ -23,7 +23,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 95px;
 }
 body {
@@ -182,112 +182,11 @@ em {
   color: var(--ink);
 }
 /* A quiet frame around a loud opening. */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 50;
-  transition:
-    background 0.3s,
-    border-color 0.3s;
-  border-bottom: 1px solid transparent;
-}
-.site-header.is-scrolled {
-  background: #121411ed;
-  backdrop-filter: blur(16px);
-  border-color: var(--line);
-}
-.nav-shell {
-  height: 88px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding-inline: 40px;
-  max-width: 1900px;
-  margin: auto;
-}
-.wordmark {
-  display: flex;
-  align-items: center;
-  font: 700 36px/0.8 var(--display);
-  letter-spacing: -0.12em;
-}
 .logo-star {
   font-family: var(--body);
   font-size: 28px;
   color: var(--lime);
   letter-spacing: -0.12em;
-}
-.wordmark-note {
-  font: 8px/1.5 var(--mono);
-  letter-spacing: 0;
-  margin-left: 24px;
-}
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  margin-left: auto;
-}
-.main-nav > a {
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-}
-.main-nav > a:after {
-  content: '';
-  position: absolute;
-  bottom: -7px;
-  height: 1px;
-  background: var(--lime);
-  left: 0;
-  width: 0;
-  transition: width 0.3s;
-}
-.main-nav > a:hover:after {
-  width: 100%;
-}
-.main-nav sup {
-  font: 8px var(--mono);
-  color: var(--muted);
-  align-self: flex-start;
-  padding-top: 1px;
-}
-.main-nav .nav-contact {
-  background: var(--lime);
-  color: var(--ink);
-  border-radius: 100px;
-  padding: 13px 19px;
-  margin-left: 10px;
-}
-.main-nav .nav-contact:hover {
-  background: var(--paper);
-}
-.nav-controls {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-.motion-toggle {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 0;
-  font: 8px var(--mono);
-  color: #bdc2b5;
-}
-.motion-toggle:hover {
-  color: var(--lime);
-}
-.menu-toggle {
-  display: none;
-  width: 40px;
-  height: 40px;
-  place-items: center;
 }
 .hero {
   height: min(950px, 110vw);
@@ -596,14 +495,6 @@ em {
 }
 .work-heading h2 {
   position: relative;
-}
-.work-heading h2 sup {
-  font: 14px var(--mono);
-  vertical-align: top;
-  display: inline-block;
-  margin: 20px 0 0 25px;
-  letter-spacing: 0;
-  color: var(--muted);
 }
 .work-heading p {
   font-size: 15px;
@@ -1406,10 +1297,6 @@ em {
   padding: 26px 10px;
   border-bottom: 1px solid var(--line);
 }
-.index-number {
-  font: 10px var(--mono);
-  color: var(--muted);
-}
 .index-name {
   font: 500 25px var(--display);
   letter-spacing: -0.045em;
@@ -1482,11 +1369,6 @@ em {
   border-bottom: 1px solid #98a8883a;
   color: #a6af9a;
 }
-.expertise-option > span {
-  font: 10px var(--mono);
-  align-self: flex-start;
-  padding-top: 8px;
-}
 .expertise-option strong {
   font: 500 clamp(25px, 3.3vw, 47px)/1.2 var(--display);
   letter-spacing: -0.05em;
@@ -1497,21 +1379,8 @@ em {
   letter-spacing: 0;
   margin-top: 10px;
 }
-.expertise-option svg {
-  margin-left: auto;
-  transition: transform 0.4s;
-}
 .expertise-option[aria-selected='true'] {
   color: var(--lime);
-}
-.expertise-option[aria-selected='true'] svg {
-  transform: rotate(45deg);
-}
-.expertise-note {
-  display: block;
-  font: 8px/1.7 var(--mono);
-  margin-top: 35px;
-  color: #9ca78f;
 }
 .expertise-panel {
   background: var(--lime);
@@ -1520,23 +1389,6 @@ em {
   border-radius: 10px;
   position: relative;
   min-height: 580px;
-}
-.expertise-panel:before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 35px;
-  width: 20px;
-  height: 6px;
-  background: #22271e;
-  border-radius: 0 0 5px 5px;
-}
-.expertise-panel-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font: 9px var(--mono);
-  margin-bottom: 35px;
 }
 .expertise-panel h3 {
   font-size: 30px;
@@ -2212,16 +2064,6 @@ em {
   .section-container {
     width: calc(100% - 80px);
   }
-  .nav-shell {
-    padding-inline: 30px;
-    gap: 20px;
-  }
-  .main-nav {
-    gap: 23px;
-  }
-  .wordmark-note {
-    display: none;
-  }
   .hero {
     min-height: 800px;
     height: 850px;
@@ -2322,31 +2164,6 @@ em {
   .section-container {
     width: calc(100% - 48px);
   }
-  .nav-shell {
-    height: 76px;
-    padding-inline: 24px;
-    gap: 15px;
-  }
-  .main-nav {
-    gap: 18px;
-  }
-  .main-nav > a {
-    font-size: 11px;
-  }
-  .main-nav sup {
-    display: none;
-  }
-  .main-nav .nav-contact {
-    padding: 10px 13px;
-    margin-left: 0;
-  }
-  .motion-toggle > span {
-    display: none;
-  }
-  .motion-toggle {
-    width: 32px;
-    justify-content: center;
-  }
   .hero {
     height: 800px;
     min-height: 800px;
@@ -2439,10 +2256,6 @@ em {
   }
   .work-heading p {
     font-size: 13px;
-  }
-  .work-heading h2 sup {
-    font-size: 11px;
-    margin-left: 14px;
   }
   .feature-card {
     position: relative;
@@ -2652,14 +2465,8 @@ em {
   .expertise-option strong {
     font-size: 28px;
   }
-  .expertise-option > span {
-    font-size: 8px;
-  }
   .expertise-option small {
     font-size: 10px;
-  }
-  .expertise-option svg {
-    width: 22px;
   }
   .expertise-panel {
     padding: 25px;
@@ -2804,71 +2611,8 @@ em {
     text-align: right;
     max-width: 130px;
   }
-  .nav-shell {
-    height: 72px;
-    padding-inline: 20px;
-  }
-  .wordmark {
-    font-size: 32px;
-  }
-  .wordmark-note {
-    display: block;
-    font-size: 6px;
-    line-height: 1.4;
-    margin-left: 19px;
-  }
   .logo-star {
     font-size: 25px;
-  }
-  .nav-controls {
-    margin-left: auto;
-    gap: 8px;
-  }
-  .motion-toggle {
-    width: 32px;
-    height: 36px;
-  }
-  .menu-toggle {
-    display: grid;
-  }
-  .main-nav {
-    position: absolute;
-    top: 72px;
-    left: 0;
-    right: 0;
-    background: #171b15;
-    border-bottom: 1px solid var(--line);
-    display: none;
-    padding: 22px 24px 30px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    box-shadow: 0 20px 40px #0005;
-  }
-  .main-nav.is-open {
-    display: flex;
-  }
-  .main-nav > a {
-    font: 500 27px var(--display);
-    letter-spacing: -0.04em;
-    padding: 17px 0;
-    border-bottom: 1px solid var(--line);
-    gap: 20px;
-  }
-  .main-nav sup {
-    display: inline;
-    font: 9px var(--mono);
-    padding-top: 7px;
-  }
-  .main-nav .nav-contact {
-    font: 13px var(--body);
-    letter-spacing: 0;
-    margin-top: 20px;
-    padding: 14px 20px;
-    justify-content: space-between;
-  }
-  .main-nav > a:after {
-    display: none;
   }
   .hero {
     height: 820px;
@@ -3015,10 +2759,6 @@ em {
     font-size: 64px;
     line-height: 0.98;
     letter-spacing: -0.065em;
-  }
-  .work-heading h2 sup {
-    font-size: 10px;
-    margin-top: 10px;
   }
   .work-heading p {
     font-size: 12px;
@@ -3263,9 +3003,6 @@ em {
     line-height: 1.5;
     max-width: 240px;
   }
-  .index-number {
-    font-size: 8px;
-  }
   .index-category {
     display: none;
   }
@@ -3309,18 +3046,9 @@ em {
     font-size: 10px;
     margin-top: 6px;
   }
-  .expertise-option > span {
-    font-size: 8px;
-  }
-  .expertise-note {
-    display: none;
-  }
   .expertise-panel {
     padding: 27px;
     min-height: 0;
-  }
-  .expertise-panel-head {
-    margin-bottom: 25px;
   }
   .expertise-panel h3 {
     font-size: 28px;
@@ -3841,12 +3569,6 @@ em {
   .contact-arrow svg {
     width: 36px;
     height: 36px;
-  }
-  .wordmark-note {
-    font-size: 5px;
-  }
-  .wordmark {
-    font-size: 30px;
   }
   .section-label {
     font-size: 7px;
@@ -4620,20 +4342,6 @@ html[data-motion='off'] .stack-intro > span:last-child {
   flex: 1;
   min-width: 0;
 }
-.save-project {
-  padding: 13px;
-  flex-shrink: 0;
-  color: var(--muted);
-  border: 1px solid #ffffff25;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.save-project:hover,
-.save-project[aria-pressed='true'] {
-  color: var(--lime);
-  border-color: var(--lime);
-}
 .shortlist-bar {
   display: flex;
   align-items: center;
@@ -4821,9 +4529,6 @@ html[data-motion='off'] .stack-intro > span:last-child {
   }
   .index-entry {
     gap: 8px;
-  }
-  .save-project {
-    padding: 10px;
   }
   .index-entry .index-row {
     grid-template-columns: 18px 1fr 16px;

@@ -23,9 +23,7 @@ export default function ProjectVisual({ kind }) {
               <i />
               <span>YOUR POTENTIAL</span>
             </div>
-            <div className="profile-avatar">
-              S<span>✳</span>
-            </div>
+            <div className="profile-avatar">SA</div>
             <strong>
               A skill set.
               <br />A new direction.
@@ -105,7 +103,7 @@ export default function ProjectVisual({ kind }) {
             </div>
           </div>
           <div className="certificate">
-            <span>✳</span>
+            <span>MM</span>
             <div>
               ONE STEP FURTHER.<small>LEARNING THAT GOES SOMEWHERE.</small>
             </div>

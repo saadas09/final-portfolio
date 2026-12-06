@@ -1,10 +1,13 @@
-import { useState, useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { useRef, useState } from 'react';
 import { useMotion } from '../../components/MotionProvider';
 import { ArrowUpRight } from 'lucide-react';
-import Reveal from '../../components/Reveal';
+import useChapterMotion from './useChapterMotion';
+import useJourneyHandoffs from './useJourneyHandoffs';
+import { scrollToPosition } from '../hero/scrollToPosition';
+import './journey-motion.css';
 const journey = [
   {
+    year: '26',
     date: 'JUL — SEP 2026',
     name: 'Maroc Modis / Triumph',
     title: 'Software Development Intern',
@@ -14,6 +17,7 @@ const journey = [
     project: 'lms',
   },
   {
+    year: '25',
     date: 'JUL — AUG 2025',
     name: 'SavoirExpert',
     title: 'Software Development Intern',
@@ -23,6 +27,7 @@ const journey = [
     project: 'savoirexpert',
   },
   {
+    year: '27',
     date: '2022 — 2027 · EXPECTED',
     name: 'ENSA Al Hoceima',
     title: 'Engineering · Digital Transformation & AI',
@@ -31,125 +36,166 @@ const journey = [
     label: 'EDUCATION',
   },
 ];
+
+function ChapterDetails({ step }) {
+  return (
+    <>
+      <span className="chapter-year journey-mask" aria-hidden="true">
+        <span>{step.year}</span>
+      </span>
+      <h3 className="journey-mask">
+        <span>{step.name}</span>
+      </h3>
+      <p className="chapter-role">{step.title}</p>
+      <p className="chapter-description">{step.description}</p>
+      <div className="chapter-bottom">
+        <span>{step.date}</span>
+        {step.project && (
+          <button
+            className="text-link"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent('portfolio:open-project', { detail: step.project }),
+              )
+            }
+          >
+            Explore the project <ArrowUpRight size={15} />
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
 export default function AboutSection() {
   const [active, setActive] = useState(0);
+  const [preview, setPreview] = useState(null);
   const { enabled } = useMotion();
-  const step = journey[active];
-  const paper = useRef(null);
-  useLayoutEffect(() => {
-    if (!enabled) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.chapter-paper article > *',
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.035, ease: 'power3.out' },
-      );
-    }, paper);
-    return () => ctx.revert();
-  }, [active, enabled]);
+  const current = enabled ? (preview ?? active) : active;
+  const { displayed, panel, list, marker } = useChapterMotion(current, enabled);
+  const step = journey[displayed];
+  const section = useRef(null);
+  const card = useRef(null);
+  useJourneyHandoffs(section, enabled);
+
+  const select = (index, event) => {
+    setActive(index);
+    setPreview(null);
+    if (event.nativeEvent.pointerType !== 'touch' || !matchMedia('(max-width: 650px)').matches)
+      return;
+    const { top } = card.current.getBoundingClientRect();
+    if (top > innerHeight * 0.58) scrollToPosition(top + scrollY - 72, enabled ? 280 : 0);
+  };
+
+  const tilt = (event) => {
+    if (!enabled || event.pointerType !== 'mouse') return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - left) / width - 0.5;
+    const y = (event.clientY - top) / height - 0.5;
+    card.current.style.setProperty('--chapter-tilt-x', `${-y * 4}deg`);
+    card.current.style.setProperty('--chapter-tilt-y', `${x * 5}deg`);
+    card.current.style.setProperty('--chapter-year-x', `${x * 9}px`);
+  };
   return (
     <section
       id="experience"
+      ref={section}
       className="experience-section section-container"
       aria-labelledby="experience-title"
     >
-      <Reveal>
-        <div className="section-label">
-          <span>03 / EXPERIENCE & EDUCATION</span>
-          <span>LEARNING BY BUILDING.</span>
-        </div>
-        <div className="experience-heading">
-          <h2 id="experience-title">
-            From the classroom.
-            <br />
-            <em>Into the real world.</em>
-          </h2>
-          <p>
-            Two internships, a growing body of projects, and an engineering degree in progress.
-            Here’s where I’ve put the learning to work.
-          </p>
-        </div>
-      </Reveal>
-      <div className="experience-book" ref={paper}>
-        <div
-          className="chapter-list"
-          role="tablist"
-          aria-label="Experience chapters"
-          aria-orientation="vertical"
-        >
-          <span className="eyebrow">FIELD NOTES / 2022—2027</span>
-          {journey.map((item, index) => (
-            <button
-              key={item.name}
-              id={`chapter-tab-${index}`}
-              role="tab"
-              aria-selected={active === index}
-              aria-controls="chapter-panel"
-              tabIndex={active === index ? 0 : -1}
-              onClick={() => setActive(index)}
-              onKeyDown={(event) => {
-                const keys = {
-                  ArrowDown: (active + 1) % 3,
-                  ArrowUp: (active + 2) % 3,
-                  Home: 0,
-                  End: 2,
-                };
-                if (event.key in keys) {
-                  event.preventDefault();
-                  const next = keys[event.key];
-                  setActive(next);
-                  document.getElementById(`chapter-tab-${next}`)?.focus();
-                }
-              }}
-            >
-              <span className="chapter-index">0{index + 1}</span>
-              <span>
-                <small>
-                  {item.label} · {item.date}
-                </small>
-                <strong>{item.name}</strong>
+      <div className="journey-page">
+        <div>
+          <div className="section-label">
+            <span>EXPERIENCE & EDUCATION</span>
+          </div>
+          <div className="experience-heading">
+            <h2 id="experience-title">
+              <span className="journey-mask">
+                <span>From the classroom.</span>
               </span>
-              <ArrowUpRight size={20} />
-            </button>
-          ))}
-          <p>Each chapter leaves something to build on.</p>
+              <span className="journey-mask">
+                <em>Into the real world.</em>
+              </span>
+            </h2>
+            <p>
+              Two internships, a growing body of projects, and an engineering degree in progress.
+              Here’s where I’ve put the learning to work.
+            </p>
+          </div>
         </div>
-        <div
-          className="chapter-paper"
-          id="chapter-panel"
-          role="tabpanel"
-          aria-labelledby={`chapter-tab-${active}`}
-        >
-          <article key={active}>
-            <div className="chapter-paper-top">
-              <span>SAAD ABS / FIELD NOTES</span>
-              <span>CHAPTER 0{active + 1}</span>
-            </div>
-            <span className="chapter-year" aria-hidden="true">
-              {active === 0 ? '26' : active === 1 ? '25' : '27'}
-            </span>
-            <span className="chapter-stamp">
-              {step.label === 'EDUCATION' ? 'IN PROGRESS' : 'IN THE FIELD'}
-            </span>
-            <h3>{step.name}</h3>
-            <p className="chapter-role">{step.title}</p>
-            <p className="chapter-description">{step.description}</p>
-            <div className="chapter-bottom">
-              <span>{step.date}</span>
-              {step.project && (
-                <button
-                  className="text-link"
-                  onClick={() =>
-                    window.dispatchEvent(
-                      new CustomEvent('portfolio:open-project', { detail: step.project }),
-                    )
+        <div className="experience-book">
+          <div
+            className="chapter-list"
+            ref={list}
+            role="tablist"
+            aria-label="Experience chapters"
+            aria-orientation="vertical"
+            data-previewing={preview !== null && enabled}
+            onPointerLeave={() => setPreview(null)}
+          >
+            <span ref={marker} className="chapter-marker" aria-hidden="true" />
+            {journey.map((item, index) => (
+              <button
+                key={item.name}
+                id={`chapter-tab-${index}`}
+                role="tab"
+                aria-selected={active === index}
+                data-highlighted={current === index}
+                aria-controls="chapter-panel"
+                tabIndex={active === index ? 0 : -1}
+                onClick={(event) => select(index, event)}
+                onPointerEnter={(event) => {
+                  if (enabled && event.pointerType === 'mouse') setPreview(index);
+                }}
+                onKeyDown={(event) => {
+                  const keys = {
+                    ArrowDown: (active + 1) % 3,
+                    ArrowUp: (active + 2) % 3,
+                    Home: 0,
+                    End: 2,
+                  };
+                  if (event.key in keys) {
+                    event.preventDefault();
+                    const next = keys[event.key];
+                    setPreview(null);
+                    setActive(next);
+                    document.getElementById(`chapter-tab-${next}`)?.focus();
                   }
-                >
-                  Explore the project <ArrowUpRight size={15} />
-                </button>
-              )}
+                }}
+              >
+                <span>
+                  <small>
+                    {item.label} · {item.date}
+                  </small>
+                  <strong>{item.name}</strong>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div
+            className="chapter-paper-slot"
+            onPointerMove={tilt}
+            onPointerLeave={() => {
+              for (const property of ['--chapter-tilt-x', '--chapter-tilt-y', '--chapter-year-x'])
+                card.current.style.removeProperty(property);
+            }}
+            id="chapter-panel"
+            role="tabpanel"
+            tabIndex={0}
+            aria-busy={displayed !== current}
+            aria-labelledby={`chapter-tab-${displayed}`}
+          >
+            <div className="chapter-paper" ref={card}>
+              {journey.map((entry) => (
+                <article className="chapter-size" key={entry.name} inert aria-hidden="true">
+                  <ChapterDetails step={entry} />
+                </article>
+              ))}
+              <article className="chapter-current" key={displayed} ref={panel}>
+                <ChapterDetails step={step} />
+              </article>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>

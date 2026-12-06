@@ -121,6 +121,30 @@ export const projects = [
     stack: ['Python', 'Sentence Transformers', 'ChromaDB', 'Groq', 'RAG'],
   },
   {
+    id: 'pfe-planning',
+    title: 'PFE Planning System',
+    subtitle: 'From academic constraints to a workable defense schedule.',
+    categories: ['Software'],
+    type: 'ACADEMIC SCHEDULING · FULL-STACK DEVELOPMENT',
+    color: 'ice',
+    visual: 'planning',
+    role: 'Team project · ENSAH',
+    tags: ['Java', 'Spring MVC', 'React'],
+    github: 'https://github.com/TahaLamhandi/PFE-Planning-System',
+    description:
+      'A team-built platform for organizing PFE defenses: Excel imports, jury and room allocation, schedule generation, and document exports.',
+    problem:
+      'Scheduling academic defenses means coordinating students, available rooms, and distinct jury members while respecting time slots, breaks, and professor workload.',
+    contribution:
+      'Co-developed PFE Planning System with Taha Lamhandi, Ayoub Nassih, and Jalal Grini at ENSAH. The shared implementation connects a React interface to Java / Spring MVC services for import, planning, search, and exports.',
+    details: [
+      'Import student, professor, and room records from Excel and review validation results.',
+      'Generate schedules with room allocation, jury assignment, date and time constraints, and professor rest intervals.',
+      'Search planned defenses, replace unavailable jury members, and export schedules to Excel and PDF.',
+    ],
+    stack: ['Java 17', 'Spring MVC', 'React', 'Hibernate', 'H2', 'MySQL', 'Apache POI', 'iText'],
+  },
+  {
     id: 'odoo',
     title: 'Hotel Operations, Connected',
     subtitle: 'From reservations to smoother operations.',

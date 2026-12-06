@@ -1,0 +1,359 @@
+.skyfold-hero {
+  height: 100svh;
+  min-height: 720px;
+  position: relative;
+  background: #e1e7e2;
+  isolation: isolate;
+}
+.skyfold-hero.is-enhanced {
+  height: 165svh;
+}
+.skyfold-viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 0 0, #f7edda, #d4e0df 65%, #9bb3b8);
+}
+.skyfold-landscape {
+  position: absolute;
+  inset: -3%;
+  background:
+    linear-gradient(90deg, #f5f0e1e3, #eef0e24d 50%, #c7d6ce26),
+    url('/studio/rocky-mountain.webp') center/cover;
+  opacity: 0.82;
+}
+.skyfold-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.skyfold-webgl,
+.skyfold-dom {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: none;
+}
+.skyfold-stage.is-ready .skyfold-webgl,
+.skyfold-stage.is-ready .skyfold-dom {
+  opacity: 1;
+}
+.skyfold-dom {
+  pointer-events: none;
+}
+.skyfold-screen-window {
+  overflow: hidden;
+  background: #faf9f5;
+  pointer-events: auto;
+  backface-visibility: hidden;
+}
+.skyfold-copy {
+  position: absolute;
+  z-index: 4;
+  left: 5.5%;
+  top: 29%;
+  width: 30%;
+  max-width: 440px;
+}
+.skyfold-copy > .eyebrow {
+  margin-top: 28px;
+  font-size: 7px;
+}
+.skyfold-copy .availability {
+  font-size: 6px;
+}
+.skyfold-copy h1 {
+  font: 400 clamp(38px, 4.2vw, 65px)/1.06 var(--display);
+  letter-spacing: -0.055em;
+  margin: 19px 0 22px;
+  color: #243e46;
+}
+.skyfold-copy h1 em {
+  color: #344e52;
+}
+.skyfold-copy > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #48646b;
+}
+.skyfold-copy .button {
+  margin-top: 25px;
+  font-size: 12px;
+}
+.skyfold-copy > a {
+  display: block;
+  width: fit-content;
+  margin-top: 18px;
+  font-size: 10px;
+  color: #48646b;
+  border-bottom: 1px solid #48646b44;
+  padding-bottom: 5px;
+}
+.skyfold-scroll-label {
+  position: absolute;
+  bottom: 30px;
+  left: 5.5%;
+  right: 5.5%;
+  display: flex;
+  justify-content: space-between;
+  font: 7px var(--mono);
+  letter-spacing: 0.1em;
+  color: #4c696b;
+  z-index: 4;
+}
+.skyfold-device-fallback {
+  position: absolute;
+  width: 54%;
+  right: 4%;
+  top: 32%;
+  transform: perspective(1300px) rotateY(-17deg) rotateZ(-4deg);
+  transition: opacity 0.35s;
+}
+.skyfold-fallback-display {
+  aspect-ratio: 1.6;
+  border: 12px solid #253e43;
+  border-bottom-width: 22px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #fff, #e4e6dc);
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow:
+    3px 3px 0 #9bada7,
+    0 25px 40px #34575b22;
+}
+.skyfold-fallback-display small,
+.skyfold-fallback-display > span {
+  font: 6px var(--mono);
+  color: #7d816f;
+}
+.skyfold-fallback-display strong {
+  font: 400 clamp(22px, 3.4vw, 52px)/1.05 var(--display);
+  text-align: center;
+  color: #293e40;
+}
+.skyfold-fallback-display em {
+  color: #743c46;
+}
+.skyfold-fallback-base {
+  height: 58px;
+  background: linear-gradient(#cad5cd, #7f9798);
+  transform: perspective(500px) rotateX(50deg);
+  transform-origin: top;
+  border-radius: 0 0 10px 10px;
+  border-bottom: 8px solid #657f82;
+  box-shadow: 0 50px 45px #35545a22;
+}
+.skyfold-hero.is-enhanced .skyfold-device-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+.skyfold-hero.is-enhanced + .skyfold-world-slot {
+  margin-top: -100svh;
+}
+.skyfold-stage.is-native .skyfold-webgl,
+.skyfold-stage.is-native .skyfold-dom {
+  visibility: hidden;
+}
+.skyfold-world-slot {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+#portfolio-world {
+  pointer-events: auto;
+  background: var(--paper);
+}
+.skyfold-digital-intro.portal-live-workspace {
+  position: relative;
+  inset: auto;
+  height: 100svh;
+  min-height: 680px;
+  opacity: 1;
+  visibility: visible;
+  clip-path: none;
+  z-index: auto;
+}
+.skyfold-digital-intro .silver-workspace {
+  --screen-pad: 115px 6vw 24px;
+}
+.skyfold-stage[data-phase='awakening'] ~ .skyfold-copy,
+.skyfold-stage[data-phase='entering'] ~ .skyfold-copy,
+.skyfold-stage[data-phase='digital'] ~ .skyfold-copy,
+.skyfold-stage[data-phase='inside'] ~ .skyfold-copy {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s;
+}
+.skyfold-copy {
+  transition: opacity 0.55s;
+}
+.skyfold-stage[data-phase='entering'] ~ .skyfold-scroll-label,
+.skyfold-stage[data-phase='digital'] ~ .skyfold-scroll-label,
+.skyfold-stage[data-phase='inside'] ~ .skyfold-scroll-label {
+  opacity: 0;
+}
+@media (max-width: 999px) {
+  .skyfold-hero {
+    height: 100svh;
+    min-height: 850px;
+  }
+  .skyfold-viewport {
+    min-height: 850px;
+  }
+  .skyfold-copy {
+    top: 130px;
+    left: 24px;
+    right: 24px;
+    width: auto;
+    max-width: none;
+    text-align: center;
+  }
+  .skyfold-copy h1 {
+    font-size: clamp(37px, 7vw, 65px);
+    margin: 15px 0;
+  }
+  .skyfold-copy > .eyebrow {
+    margin-top: 18px;
+  }
+  .skyfold-copy > a {
+    margin: 15px auto 0;
+  }
+  .skyfold-copy .button {
+    margin-top: 18px;
+  }
+  .skyfold-copy > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .skyfold-device-fallback {
+    width: 80%;
+    right: 8%;
+    top: 59%;
+    max-width: 600px;
+  }
+  .skyfold-scroll-label {
+    justify-content: center;
+    bottom: 25px;
+  }
+  .skyfold-scroll-label > span:last-child {
+    display: none;
+  }
+  .skyfold-landscape {
+    background-image:
+      linear-gradient(#edf0e5de, #edf0e55a), url('/studio/rocky-mountain-mobile.webp');
+  }
+  .skyfold-digital-intro.portal-live-workspace {
+    min-height: 740px;
+    height: 100svh;
+  }
+  .skyfold-digital-intro .silver-workspace {
+    --screen-pad: 100px 24px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skyfold-copy,
+  .skyfold-webgl,
+  .skyfold-dom {
+    transition: none !important;
+  }
+}
+/* Controlled contrast and a selective warm shaft, preserving the mountain artwork. */
+.skyfold-landscape {
+  background-image:
+    linear-gradient(90deg, #eee9dbbd, #bdcfc21e 50%, #3d646c48), url('/studio/rocky-mountain.webp');
+  opacity: 0.9;
+}
+.skyfold-landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 10%,
+    #ffe5ac22 15%,
+    transparent 24%,
+    #fff0c81a 30%,
+    transparent 39%
+  );
+  mask-image: radial-gradient(ellipse at 0 0, #000, transparent 80%);
+  pointer-events: none;
+}
+@media (max-width: 999px) {
+  .skyfold-landscape {
+    background-image:
+      linear-gradient(#e8eddebf, #a3bdb051), url('/studio/rocky-mountain-mobile.webp');
+  }
+}
+.skyfold-cloud-veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.skyfold-digital-intro.portal-live-workspace,
+.skyfold-screen-window {
+  background: #15191b;
+}
+/* Portal layout invariants are independent of the screen's visual theme. */
+.skyfold-world-slot #portfolio-world[data-projected='true'] {
+  background: transparent;
+  pointer-events: none;
+}
+.skyfold-intro-placeholder {
+  background: transparent;
+  pointer-events: none;
+}
+.skyfold-webgl {
+  pointer-events: none;
+}
+@media (max-width: 999px) {
+  .skyfold-digital-intro.portal-live-workspace {
+    height: auto;
+    min-height: 100svh;
+  }
+}
+/* The projected intro changes parents; browser anchoring must not move the camera. */
+.skyfold-hero,
+.skyfold-world-slot {
+  overflow-anchor: none;
+}
+/* Opacity follows scroll progress directly, without a second easing delay. */
+.skyfold-hero.is-enhanced .skyfold-copy {
+  transition: none;
+}
+
+/* One slate palette, sampled from the mountain, laptop and cloud shadows. */
+.skyfold-copy {
+  --ink: #2c4549;
+  --lime: #344e52;
+  color: #2c4549;
+}
+.skyfold-copy h1 {
+  color: #253e43;
+}
+.skyfold-copy > .eyebrow,
+.skyfold-copy > p:not(.eyebrow),
+.skyfold-copy > a,
+.skyfold-copy .availability {
+  color: #405b60;
+}
+.skyfold-copy .status-dot {
+  background: #546e71;
+  box-shadow: 0 0 0 4px #546e7114;
+}
+.skyfold-copy .button {
+  background: #304c52;
+  border-color: #304c52;
+  color: #f2f4f1;
+}
+.skyfold-copy .button:hover {
+  background: #243e43;
+}
+.skyfold-scroll-label {
+  color: #405b60;
+}

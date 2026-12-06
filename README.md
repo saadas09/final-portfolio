@@ -1,10 +1,6 @@
-# Saad Abs — Personal Studio
+# Saad Abs — SKYFOLD portfolio
 
-A personal engineering portfolio built with React, Vite, GSAP and Lucide. The November 2026 design uses warm ivory, lake blue, translucent surfaces, Fraunces typography and a photographic landscape. It follows the references supplied in `insiprations/`.
-
-Live site: https://abs-saad.netlify.app/
-
-## Development
+React, Vite, GSAP and a lazy Three.js enhancement. The floating laptop contains a scroll-controlled architectural tunnel. Entering its screen reveals three spatial chapters about Saad, his approach and his next step. Forward and reverse scroll seek the same film; normal scrolling then continues through the detailed portfolio. Interior colors and structural frames follow the supplied graphite-and-charcoal video.
 
 ```sh
 npm ci
@@ -14,33 +10,29 @@ npm run preview
 npm run format:check
 ```
 
-## Content and design
-
-- `src/data/portfolioData.js`: 15 projects, skills, contact information, three CV profiles and six English/French PDF imports. The new PDFs remain unmodified in the repository root.
-- `src/data/caseStudies.js`: deeper engineering walkthroughs and original project evidence. Direct links use `?project=findurway`, `?project=lms`, etc.
-- `src/features/hero/HeroSection.jsx`: atmospheric introduction and floating project previews.
-- `src/features/projects/components/ProjectGallery.jsx`: four featured projects with reversible CSS depth transitions, swipe, arrow buttons, keyboard navigation and bookmarks. The full index retains search, filters and comparison.
-- `src/features/resume/ResumeSection.jsx`: three expanding folders, each containing English and French downloads and previews.
-- `src/components/StudioEffects.jsx`: entrances, scroll parallax and offscreen animation pausing. `MotionProvider.jsx` handles system preferences and the motion toggle.
-- `src/studio.css`: the current visual system, layered over the shared component styles in `src/index.css`.
-- `src/studio-fonts.css` and `public/fonts/`: locally hosted fonts, with their original SIL Open Font Licenses.
-- `docs/studio-design.md`: design rationale, source CV notes and the landscape prompt/provenance.
-
-Expected graduation is July 2027, as stated in the six replacement CVs. The Jenkins workshop is taken from the updated software CV. Personal and team contributions remain distinguished.
-
-The landscape has a 70 KB desktop WebP and a 17 KB mobile WebP. The current app does not load Three.js or create a WebGL canvas. Project dialogs load on demand; project images load lazily. Native vertical scrolling is preserved over the gallery. Motion can be paused, and reduced-motion mode makes navigation immediate. Historic sculpture and stacking components remain in the source history but are not used by the current page.
-
-## Browser verification
-
-With Python 3.13, Playwright and Google Chrome installed, run these against the local server:
+See [architecture, profiling results, verification and limitations](docs/skyfold.md). Current checks:
 
 ```sh
-py -3.13 scripts/check_studio.py
-py -3.13 scripts/check_studio_motion.py
+py -3.13 scripts/check_screen_refinement.py
+py -3.13 scripts/check_tunnel_exit.py
+py -3.13 scripts/check_skyfold.py
+py -3.13 scripts/check_cloud_motion.py
+py -3.13 scripts/profile_screen_entry.py
+py -3.13 scripts/check_work_navigation.py
+py -3.13 scripts/check_startup_navigation.py
+py -3.13 scripts/check_dynamic_journey.py
 ```
 
-Either script accepts a URL argument for a production preview or live deployment. The current checks cover all 15 project dialogs, keyboard/focus behavior, all six PDF contents and downloads, mobile navigation, nine viewport widths (320–1920), touch swipes, native vertical scrolling, animation transitions, offscreen pausing and reduced motion. Screenshots are saved under the ignored `.qa/studio/` directory. Earlier `check_*` scripts describe previous designs and are retained as historical checks.
+These require the local Vite server, Python 3.13, Playwright and Chrome. Older portal scripts target historical layouts.
 
-## Automatic deployment
+The inline loading screen appears before the application downloads. It reveals the first view after its landscape, tunnel poster, three critical fonts, and scene setup settle; it does not wait for below-the-fold projects or add a fixed delay. The optional 3D enhancement has a seven-second deadline and safely resolves to the lightweight view on failure. A late import cannot replace that fallback unexpectedly. Section links share an interruptible 280 ms scroll, with Back/Forward support and the live About portal preserved. Set `PORTFOLIO_URL` to a production-preview URL to run the startup, navigation, tunnel-exit, and cloud checks against the built site.
 
-Netlify is connected to `saadas09/final-portfolio`, branch `main`. `netlify.toml` runs `npm run build` and publishes `dist`. Commit and push changes to trigger deployment; saving files locally does not publish them. Hashed build assets use immutable caching, while fonts are cached for one day. New PDF contents receive new Vite filenames automatically.
+Content remains centralized in `src/data/portfolioData.js` and `src/data/caseStudies.js`: 16 projects, real contact links, skills and six unmodified English/French CVs. Mobile uses a lightweight animated cloud atmosphere and the native site. Reduced motion and unavailable WebGL preserve a static, usable fallback. The original project screenshots and supplied video are retained. Optimized, silent desktop/mobile tunnel films and a still poster are served from `public/videos/`. Run `./scripts/prepare_tunnel_video.ps1` with FFmpeg installed to regenerate them. Reduced motion and Save Data display all introduction chapters as normal readable content without requesting video.
+
+Selected work uses a continuous five-card carousel, with one animation controller for automatic movement, hover, drag, and selection. It pauses offscreen, while hovered or keyboard-focused, or when a project dialog opens. Arrow keys, horizontal wheel input, mouse dragging, and touch swipes are supported. Motion follows the device's reduced-motion preference; there are no visible motion switches. The borderless menu trigger opens an editorial native dialog with keyboard focus management. Component styles live in `work-carousel.css` and `editorial-navigation.css`; the surrounding portfolio is preserved. PFE Planning System is credited to its four-person ENSAH team using the [original repository](https://github.com/TahaLamhandi/PFE-Planning-System). Its cover is a screenshot of the repository's actual home interface.
+
+Experience chapters use a cancellable departure and entrance, staggered text, and a moving selection rail. Cloud interaction reuses the existing shaders: mouse input changes their wind, shape and depth without adding noise samples, render loops, or React updates per frame. Touch scrolling stays native, and both cloud renderers stop behind the menu or outside the viewport. Reduced motion presents the same content immediately.
+
+Active styles are `src/index.css`, `src/studio.css`, `src/skyfold.css`, `src/screen-experience.css` and `src/tunnel-portfolio.css`. Earlier design and image-generation notes remain under `docs/` as provenance.
+
+Netlify builds and publishes from `main` in `saadas09/final-portfolio` using `npm run build` and the `dist` publish directory.

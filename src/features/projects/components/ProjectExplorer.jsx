@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Bookmark, Search, Shuffle, X } from 'lucide-react';
+import { ArrowUpRight, Search, Shuffle, X } from 'lucide-react';
 import { projects, filters } from '../../../data/portfolioData';
 
 export default function ProjectExplorer({ saved, toggleSave, onOpen }) {
@@ -36,7 +36,6 @@ export default function ProjectExplorer({ saved, toggleSave, onOpen }) {
   return (
     <div className="project-explorer">
       <div className="explorer-intro">
-        <span className="eyebrow">FOLLOW YOUR CURIOSITY</span>
         <p>Find a technology. Pick a discipline. Keep what catches your eye.</p>
       </div>
       <div className="explorer-tools">
@@ -67,9 +66,7 @@ export default function ProjectExplorer({ saved, toggleSave, onOpen }) {
       </div>
       {saved.length > 0 && (
         <div className="shortlist-bar">
-          <span>
-            <Bookmark size={16} /> {saved.length} saved on this device
-          </span>
+          <span>{saved.length} saved on this device</span>
           <button
             onClick={() => setCompare(!compare)}
             aria-expanded={compare}
@@ -112,10 +109,9 @@ export default function ProjectExplorer({ saved, toggleSave, onOpen }) {
         {message}
       </p>
       <div className="index-list">
-        {visible.map((p, i) => (
+        {visible.map((p) => (
           <div className="index-entry" key={p.id}>
             <button className="index-row" onClick={() => onOpen(p)} aria-label={`Read ${p.title}`}>
-              <span className="index-number">{String(i + 1).padStart(2, '0')}</span>
               <span className="index-name">
                 {p.title}
                 <small>{p.subtitle}</small>
@@ -124,12 +120,12 @@ export default function ProjectExplorer({ saved, toggleSave, onOpen }) {
               <ArrowUpRight size={24} />
             </button>
             <button
-              className="save-project"
+              className="index-save-text"
               aria-label={`${saved.includes(p.id) ? 'Unsave' : 'Save'} ${p.title}`}
               aria-pressed={saved.includes(p.id)}
               onClick={() => toggleSave(p.id)}
             >
-              <Bookmark size={18} fill={saved.includes(p.id) ? 'currentColor' : 'none'} />
+              {saved.includes(p.id) ? 'Saved' : 'Save'}
             </button>
           </div>
         ))}
@@ -139,7 +135,7 @@ export default function ProjectExplorer({ saved, toggleSave, onOpen }) {
           <span>Nothing here yet.</span>
           <p>
             {onlySaved
-              ? 'Save a project using its bookmark to build your own collection.'
+              ? 'Save a project to build your own collection.'
               : 'Try another skill or clear your filters to find a new direction.'}
           </p>
           <button

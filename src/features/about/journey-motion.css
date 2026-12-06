@@ -1,0 +1,82 @@
+#experience .journey-page {
+  transform-origin: center bottom;
+}
+#portfolio-world #skills {
+  position: relative;
+  z-index: 2;
+}
+#experience .journey-mask,
+#skills .journey-mask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.075em;
+}
+#experience .journey-mask > *,
+#skills .journey-mask > * {
+  display: block;
+}
+#experience .chapter-list {
+  position: relative;
+  isolation: isolate;
+}
+#experience .chapter-marker {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  background: #33373a;
+  border-inline-start: 2px solid #c0c8cd;
+  pointer-events: none;
+  z-index: -1;
+}
+#experience .chapter-list > button {
+  background: transparent;
+  padding-inline: 16px;
+  transition: color 180ms ease;
+}
+#experience .chapter-list > button[data-highlighted='true'] {
+  color: #edf0f1;
+}
+#experience .chapter-list strong {
+  display: block;
+  transition: translate 240ms ease;
+}
+#experience .chapter-list > button[data-highlighted='true'] strong {
+  translate: 5px 0;
+}
+#experience .chapter-list[data-previewing='true'] > button[data-highlighted='false'] {
+  color: #aeb4b8;
+}
+#experience .chapter-paper-slot {
+  min-width: 0;
+  perspective: 1450px;
+}
+#experience .chapter-paper {
+  display: grid;
+  overflow: clip;
+  transform: rotateX(var(--chapter-tilt-x, 0deg)) rotateY(var(--chapter-tilt-y, 0deg));
+  transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+#experience .chapter-paper article {
+  grid-area: 1 / 1;
+}
+#experience .chapter-size {
+  visibility: hidden;
+  pointer-events: none;
+}
+#experience .chapter-year {
+  translate: var(--chapter-year-x, 0px) 0;
+  transition: translate 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+#experience .chapter-bottom .text-link {
+  color: #ccd2d6;
+}
+@media (prefers-reduced-motion: reduce) {
+  #experience .chapter-list > button,
+  #experience .chapter-list strong,
+  #experience .chapter-paper,
+  #experience .chapter-year {
+    transition: none;
+    transform: none;
+    translate: none;
+  }
+}

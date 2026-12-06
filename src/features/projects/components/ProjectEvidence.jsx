@@ -6,6 +6,19 @@ const descriptions = {
   rag: 'Document assistant interface concept connecting an answer to source passages.',
 };
 export default function ProjectEvidence({ project }) {
+  if (project.id === 'pfe-planning')
+    return (
+      <div className="generated-cover">
+        <img
+          src="/projects/pfe-planning.webp"
+          alt="PFE Planning application: academic defense scheduling, Excel imports and planning workflow."
+          width="1440"
+          height="960"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    );
   return descriptions[project.id] ? (
     <div className="generated-cover">
       <img

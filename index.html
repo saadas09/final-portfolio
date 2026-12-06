@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-startup="loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
       name="description"
       content="Saad Abs — final-year Digital Transformation & AI engineering student at ENSAH. Explore projects in AI, data, cloud, and software, two industry internships, and six CVs in English and French."
     />
-    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="theme-color" content="#111518" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Saad Abs — AI, Data & Software Engineering" />
     <meta
@@ -19,13 +19,14 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" href="/studio/landscape.webp" media="(min-width: 651px)" />
+    <link rel="preload" as="image" href="/studio/rocky-mountain.webp" media="(min-width:651px)" />
     <link
       rel="preload"
       as="image"
-      href="/studio/landscape-mobile.webp"
-      media="(max-width: 650px)"
+      href="/studio/rocky-mountain-mobile.webp"
+      media="(max-width:650px)"
     />
+    <link rel="preload" as="image" href="/videos/architectural-tunnel-poster.webp" />
     <link rel="canonical" href="https://abs-saad.netlify.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -43,11 +44,106 @@
       crossorigin
     />
     <title>Saad Abs — AI, Data & Software Engineering</title>
+    <style>
+      html[data-startup='loading'] {
+        overflow: hidden;
+      }
+      html[data-startup='loading'] #root {
+        visibility: hidden;
+      }
+      #portfolio-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(28px, 8vw, 140px);
+        background: #17191a;
+        color: #e2e3e4;
+        font-family: 'DM Sans', sans-serif;
+        transition: opacity 200ms ease;
+      }
+      #portfolio-loader.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .startup-kicker {
+        margin: 0 0 24px;
+        color: #a3a8ac;
+        font-size: 11px;
+        letter-spacing: 0.13em;
+      }
+      .startup-name {
+        margin: 0;
+        font-size: clamp(54px, 10vw, 140px);
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+      .startup-track {
+        height: 1px;
+        margin-top: 48px;
+        background: #aeb2b52b;
+      }
+      .startup-track span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #d6dbdf;
+        transform: scaleX(0.02);
+        transform-origin: left;
+        transition: transform 180ms ease;
+      }
+      .startup-detail {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 18px;
+        color: #a3a8ac;
+        font-size: 12px;
+      }
+      #startup-percentage {
+        font-variant-numeric: tabular-nums;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #portfolio-loader,
+        .startup-track span {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="portfolio-loader" aria-label="Loading portfolio">
+      <p class="startup-kicker">AI / DATA / SOFTWARE</p>
+      <p class="startup-name">Saad Abs.</p>
+      <div
+        class="startup-track"
+        role="progressbar"
+        aria-label="Preparing the portfolio"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <span></span>
+      </div>
+      <div class="startup-detail">
+        <span id="startup-status" role="status">Preparing your world</span
+        ><span id="startup-percentage" aria-hidden="true">0%</span>
+      </div>
+    </div>
+    <div id="root" inert></div>
     <noscript
-      ><p>
+      ><style>
+        html[data-startup='loading'] {
+          overflow: auto;
+        }
+        #portfolio-loader {
+          display: none;
+        }
+      </style>
+      <p>
         Saad Abs — AI, Data & Software Engineering. This portfolio needs JavaScript to display its
         interactive projects. Contact me at
         <a href="mailto:hmssaad156@gmail.com">hmssaad156@gmail.com</a> or visit

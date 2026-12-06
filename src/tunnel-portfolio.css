@@ -1,0 +1,463 @@
+/* The tunnel's graphite, structural lines and cool metallic light continue below. */
+:root {
+  --ink: #e2e3e4;
+  --paper: #161718;
+  --muted: #a3a6a8;
+  --line: #aeb2b52b;
+  --lime: #c5c9cc;
+  --violet: #93979a;
+}
+::selection {
+  background: #c4c8cb;
+  color: #181a1b;
+}
+.skyfold-fallback-display {
+  position: relative;
+  overflow: hidden;
+  background: #141415;
+}
+.skyfold-fallback-film,
+.skyfold-fallback-film img,
+.skyfold-fallback-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.skyfold-fallback-film video {
+  opacity: 0;
+}
+.skyfold-fallback-film video.is-decoded {
+  opacity: 1;
+}
+.skyfold-fallback-film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0f1010e0, #0f101014);
+}
+.skyfold-fallback-display > small,
+.skyfold-fallback-display > strong,
+.skyfold-fallback-display > span {
+  position: relative;
+  color: #cdcfd1;
+}
+.skyfold-fallback-display strong {
+  text-align: left;
+  font: 500 clamp(24px, 3vw, 50px)/1.1 var(--body);
+  letter-spacing: -0.05em;
+}
+.skyfold-fallback-display strong em {
+  font: 300 0.6em var(--body);
+  color: #a8acaf;
+}
+#portfolio-world {
+  --ink: #e2e3e4;
+  --paper: #161718;
+  --muted: #a3a6a8;
+  --line: #aeb2b52b;
+  background: #161718;
+  color: #e2e3e4;
+}
+#portfolio-world .section-label {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a0a4a7;
+  border-color: #aeb2b52b;
+}
+#portfolio-world .eyebrow {
+  font-size: 11px;
+  color: #a2a6a9;
+}
+#portfolio-world h2 em {
+  color: #b0b4b7;
+  font-style: normal;
+}
+#portfolio-world h2,
+#portfolio-world h3 {
+  font-family: var(--body);
+  font-weight: 400;
+}
+#portfolio-world .text-link {
+  color: #cdd1d3;
+  border-color: #aeb2b566;
+}
+#portfolio-world .text-link:hover {
+  color: #fff;
+  border-color: #fff;
+}
+#portfolio-world .button {
+  background: #cacdcf;
+  color: #1d1f21;
+  border-color: #cacdcf;
+  border-radius: 3px;
+}
+#portfolio-world .button:hover {
+  background: #ebedee;
+}
+#portfolio-world .status-dot {
+  background: #acb1b5;
+  box-shadow: 0 0 0 4px #acb1b512;
+}
+#portfolio-world .profile-section {
+  background: linear-gradient(#151617, #1b1d1e);
+  border-top: 1px solid #aeb2b52b;
+}
+.profile-heading h2 {
+  font-family: var(--body);
+  font-weight: 400;
+}
+.profile-story > p {
+  color: #a8acaf;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.profile-story .profile-lead {
+  color: #d8dadc;
+  font-family: var(--body);
+  font-size: 27px;
+  font-weight: 300;
+}
+.profile-socials a {
+  background: transparent;
+  border-color: #959a9e4d;
+  color: #cbcfd1;
+  border-radius: 3px;
+}
+.profile-facts {
+  background: #232527;
+  border: 1px solid #a6aaad33;
+  border-radius: 3px;
+}
+.profile-facts dt {
+  font-size: 11px;
+  color: #959a9e;
+}
+.profile-facts dd {
+  font-size: 14px;
+  color: #cfd3d5;
+}
+.profile-note {
+  background: #222426;
+  border-color: #959a9e40;
+  border-radius: 3px;
+}
+.profile-note p,
+.profile-note a {
+  color: #bfc3c6;
+}
+.work-heading p {
+  color: #a5aaad;
+  font-size: 16px;
+}
+.index-toggle {
+  color: #c9cccf;
+  border-color: #959a9e55;
+}
+.index-toggle:hover {
+  background: #333639;
+  color: #eceeef;
+}
+.index-row {
+  color: #d0d4d6;
+  border-color: #959a9e33;
+}
+.index-row:hover {
+  background: #2c3032;
+  color: #eceeef;
+}
+.index-name,
+.index-name strong {
+  color: #d0d4d6;
+}
+.index-category,
+.index-name small {
+  color: #9ca1a5;
+}
+.project-search {
+  background: #242729;
+  color: #adb2b5;
+  border-color: #959a9e55;
+}
+.project-search input {
+  color: #e0e3e5;
+}
+.project-search input::placeholder {
+  color: #91979b;
+}
+.surprise-button,
+.project-filters button {
+  background: #2c3032;
+  color: #bec3c6;
+  border-color: #959a9e55;
+}
+.project-filters button[aria-pressed='true'] {
+  background: #cbcfd1;
+  color: #24282a;
+  border-color: #cbcfd1;
+}
+.shortlist-bar,
+.collection-shortcut {
+  background: #323639;
+  color: #cfd3d6;
+  border-color: #959a9e55;
+}
+.comparison-grid article {
+  color: #d5d9dc;
+  background: #2d3033;
+  border-color: #959a9e55;
+}
+.comparison-grid article p,
+.comparison-grid .comparison-stack,
+.explorer-intro p {
+  color: #aeb3b6;
+}
+.experience-heading > p {
+  color: #a7acaf;
+  font-size: 16px;
+}
+.chapter-list > button {
+  border-color: #959a9e40;
+  color: #c0c4c7;
+}
+.chapter-list strong {
+  font-family: var(--body);
+  font-weight: 400;
+}
+.chapter-list small {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #9ba1a5;
+}
+.chapter-paper {
+  background: linear-gradient(135deg, #3a3e41, #282c2e);
+  border-radius: 3px;
+  transform: none;
+  box-shadow:
+    8px 10px 0 -4px #171a1c,
+    0 25px 55px #0002;
+}
+.chapter-paper article {
+  border-color: #959a9e33;
+}
+.chapter-role,
+.chapter-bottom > span {
+  color: #a7adb1;
+  font-size: 11px;
+}
+.chapter-year {
+  font: 300 92px/1 var(--body);
+  color: #959a9d;
+}
+.chapter-paper h3 {
+  font-family: var(--body);
+  color: #dbdfe1;
+}
+.chapter-description {
+  color: #b6bbbe;
+  font-size: 16px;
+}
+.chapter-bottom {
+  border-color: #959a9e33;
+}
+#portfolio-world .expertise-section {
+  background: #232628;
+  color: #e2e5e7;
+  border-color: #959a9e33;
+}
+.skills-heading p {
+  color: #abb0b4;
+}
+.expertise-option {
+  color: #999fa3;
+  border-color: #959a9e40;
+}
+.expertise-option strong {
+  font: 400 34px var(--body);
+}
+.expertise-option strong small {
+  color: #9fa5a9;
+  font-size: 12px;
+}
+.expertise-option[aria-selected='true'] {
+  color: #e9ebed;
+}
+.expertise-section .expertise-panel,
+.expertise-section .expertise-panel[data-discipline='data'],
+.expertise-section .expertise-panel[data-discipline='software'] {
+  background: linear-gradient(135deg, #404548, #2e3235);
+  color: #dde1e3;
+  border: 1px solid #959a9e45;
+  border-radius: 3px;
+  box-shadow: 0 22px 65px #0002;
+}
+.expertise-panel h3 {
+  font-family: var(--body);
+  font-weight: 400;
+}
+.foundations > span,
+.skills-in-practice > span {
+  font-size: 11px;
+  color: #9ca2a7;
+}
+.expertise-panel > p,
+.foundations p {
+  color: #b7bdc0;
+  font-size: 16px;
+}
+.skill-tags span {
+  color: #d4d8db;
+  border-color: #959a9e55;
+  background: #a2a9ad12;
+  font-size: 13px;
+  padding: 8px 11px;
+}
+.foundations,
+.skills-in-practice {
+  border-color: #959a9e33;
+}
+.skills-in-practice button {
+  background: #363b3e;
+  color: #ccd1d4;
+  border-color: #959a9e55;
+}
+.skills-in-practice button:hover {
+  background: #cdd1d4;
+  color: #24282b;
+}
+#portfolio-world .resume-section {
+  background: #1f2224;
+}
+.resume-heading p {
+  color: #aeb3b7;
+}
+.resume-folder,
+.resume-folder.folder-mint,
+.resume-folder.folder-sand {
+  background: #33383b;
+  border-color: #959a9e45;
+  border-radius: 4px;
+}
+.resume-folder.folder-mint {
+  background: #393e41;
+}
+.resume-folder.folder-sand {
+  background: #373b3e;
+}
+.folder-tab {
+  color: #cdd2d5;
+}
+.folder-document {
+  background: #292d30;
+  border-color: #959a9e33;
+}
+.folder-document strong {
+  color: #d7dcdf;
+}
+.folder-document small,
+.folder-content > p {
+  color: #a2a8ac;
+}
+.folder-document .resume-download,
+.folder-document .resume-preview {
+  color: #cdd3d6;
+  border-color: #959a9e55;
+  background: #3a3f43;
+}
+.resume-footnote {
+  font-size: 12px;
+  color: #a4abaf;
+}
+#portfolio-world .contact-section {
+  background: #17191b;
+  color: #e4e8ea;
+}
+.contact-bottom p,
+.contact-socials a {
+  color: #b2b9bd;
+}
+.contact-arrow {
+  color: #282d31;
+  background: #c8ced2;
+}
+.site-footer {
+  background: #151719;
+  color: #c2c8cb;
+}
+.footer-logo {
+  font: 500 27px var(--body);
+  letter-spacing: -0.055em;
+  color: #dee2e5;
+}
+.site-footer > span,
+.site-footer > div {
+  color: #9fa6aa;
+}
+.project-dialog {
+  --ink: #24282a;
+  --paper: #e5e8ea;
+  --lime: #c8cfd3;
+  --violet: #9fa5a9;
+  background: var(--ink);
+}
+.project-dialog::backdrop {
+  background: #0e1113dd;
+}
+.project-dialog .dialog-panel,
+.project-dialog .dialog-topbar {
+  background: #24282a;
+}
+.project-dialog .dialog-content {
+  color: #e5e8ea;
+}
+#portfolio-world .project-dialog .dialog-content .eyebrow,
+#portfolio-world .project-dialog .dialog-content .text-link {
+  color: #c0c8cd;
+}
+#portfolio-world .project-dialog .dialog-content .button {
+  color: #282d32;
+  background: #d0d5d8;
+  border-color: #d0d5d8;
+}
+.project-dialog .dialog-intro,
+.project-dialog .case-study-block p {
+  color: #bdc3c7;
+}
+.project-dialog .case-heading > p,
+.project-dialog .case-evidence > p,
+.project-dialog .decision-grid p,
+.project-dialog .case-study-block > ul {
+  color: #bdc3c7;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.project-dialog .architecture li {
+  border-color: #959a9e40;
+  background: #959a9e0a;
+}
+.project-dialog .architecture li > span {
+  font-size: 14px;
+}
+.project-dialog .decision-grid article > span,
+.project-dialog .case-gallery figcaption,
+.project-dialog .dialog-topbar > span {
+  font-size: 11px;
+}
+@media (max-width: 650px) {
+  #portfolio-world .section-label,
+  #portfolio-world .section-label > span:last-child {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .profile-story .profile-lead {
+    font-size: 25px;
+  }
+  .chapter-list small {
+    font-size: 10px;
+  }
+  .expertise-option strong {
+    font-size: 28px;
+  }
+}

@@ -1,4 +1,38 @@
 export const caseStudies = {
+  'pfe-planning': {
+    title: 'A schedule is a set of promises that must fit together.',
+    summary:
+      'PFE Planning System coordinates the academic defense workflow at ENSAH. The team project combines Excel ingestion, constraint-based scheduling, and downloadable planning documents.',
+    flow: [
+      'Excel imports',
+      'Validation',
+      'Spring MVC services',
+      'Jury + room allocation',
+      'Hibernate records',
+      'Excel / PDF exports',
+    ],
+    decisions: [
+      [
+        'Constraints before placement',
+        'The planning service works with date ranges, daily working hours, a lunch break, available rooms, and distinct jury members. Professor rest intervals are checked when allocating defense slots.',
+      ],
+      [
+        'One workflow from import to export',
+        'The React interface separates import, validation, planning, search, and exports. Apache POI handles spreadsheet documents, while iText generates PDF outputs from the planned records.',
+      ],
+    ],
+    evidence:
+      'The repository credits Taha Lamhandi, Ayoub Nassih, Saad Abs, and Jalal Grini. Its source includes Spring MVC controllers, a scheduling service, Hibernate data access, professor replacement, Excel/PDF exports, and JUnit tests. Features are presented as shared team work.',
+    next: 'Validate conflicting constraints, insufficient rooms, unavailable professors, and partially schedulable input with representative academic datasets.',
+    takeaway:
+      'Useful automation makes scheduling constraints explicit and keeps the resulting plan understandable to the people who use it.',
+    images: [
+      {
+        src: '/projects/pfe-planning.webp',
+        label: 'Actual repository interface · PFE Planning home page',
+      },
+    ],
+  },
   findurway: {
     title: 'A useful match starts long before the recommendation.',
     summary:

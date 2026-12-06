@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowDown, ArrowUpRight, Plus, Minus, Bookmark } from 'lucide-react';
+import { ArrowDown, Plus, Minus } from 'lucide-react';
 import { projects } from '../../data/portfolioData';
 import ProjectGallery from './components/ProjectGallery';
 import ProjectDialog from './components/ProjectDialog';
@@ -44,15 +44,13 @@ export default function ProjectsSection() {
       <section id="projects" className="work-section section-container">
         <Reveal>
           <div className="section-label">
-            <span>02 / SELECTED PROJECTS</span>
-            <span>MY WORK, IN CONTEXT</span>
+            <span>SELECTED WORK</span>
           </div>
           <div className="work-heading">
             <h2>
               A few things
               <br />
               <em>from my world.</em>
-              <sup>(04)</sup>
             </h2>
             <p>
               Real problems. Different disciplines.
@@ -64,7 +62,7 @@ export default function ProjectsSection() {
             </p>
           </div>
         </Reveal>
-        <ProjectGallery onOpen={setSelected} saved={saved} toggleSave={toggleSave} />
+        <ProjectGallery onOpen={setSelected} paused={Boolean(selected)} />
         {saved.length > 0 && (
           <button
             className="collection-shortcut"
@@ -73,16 +71,13 @@ export default function ProjectsSection() {
               document.getElementById('project-index').scrollIntoView();
             }}
           >
-            <Bookmark size={16} /> Your collection ({saved.length}) <span>Compare & explore ↗</span>
+            Your collection ({saved.length}) <span>Compare & explore</span>
           </button>
         )}
         <div className="project-index" id="project-index">
           <div className="index-heading">
             <div>
-              <span className="eyebrow">THERE’S MORE WHERE THAT CAME FROM</span>
-              <h3>
-                The project index<span>({projects.length})</span>
-              </h3>
+              <h3>The project index</h3>
             </div>
             <button
               className="index-toggle"

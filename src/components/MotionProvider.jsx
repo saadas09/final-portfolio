@@ -13,10 +13,6 @@ export function MotionProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.motion = enabled ? 'on' : 'off';
   }, [enabled]);
-  return (
-    <MotionContext.Provider value={{ enabled, toggle: () => setEnabled((value) => !value) }}>
-      {children}
-    </MotionContext.Provider>
-  );
+  return <MotionContext.Provider value={{ enabled }}>{children}</MotionContext.Provider>;
 }
 export const useMotion = () => useContext(MotionContext);
