@@ -8,11 +8,12 @@ const smooth = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 export function mountSkyfold({ host, world, slot, progress, landscape, onReady, onFailure }) {
+  const compact = () => host.clientWidth < 1000;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
       alpha: true,
-      antialias: true,
+      antialias: !compact(),
       powerPreference: 'high-performance',
     });
   } catch {
@@ -180,6 +181,14 @@ export function mountSkyfold({ host, world, slot, progress, landscape, onReady, 
     height = host.clientHeight;
     if (!width || !height) return;
     camera.aspect = width / height;
+    if (compact()) {
+      const distance = 11.7 / (2 * Math.tan(THREE.MathUtils.degToRad(18)) * camera.aspect);
+      initialTarget.set(0, distance * 0.115, 0);
+      initialPosition.set(0, initialTarget.y + 2.5, distance);
+    } else {
+      initialTarget.set(0, 0, 0);
+      initialPosition.set(0, 2.3, 17.8);
+    }
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     css.setSize(width, height);
@@ -290,11 +299,15 @@ export function mountSkyfold({ host, world, slot, progress, landscape, onReady, 
     gust += (gustTarget - gust) * (1 - Math.exp(-dt * 6));
     gustTarget *= Math.exp(-dt * 4);
     cloudPointer.set(pointerSmooth.x * idle, pointerSmooth.y * idle, gust * idle);
-    laptop.group.position.set(2.3, 0.12 + Math.sin(time * 0.65) * 0.035 * idle, 0);
+    const portrait = width < 1000;
+    screenWindow.dataset.compact = String(portrait);
+    if (portrait)
+      screenWindow.style.setProperty('--screen-chrome', smooth(0.62, 0.88, p).toFixed(3));
+    laptop.group.position.set(portrait ? 0 : 2.3, 0.12 + Math.sin(time * 0.65) * 0.035 * idle, 0);
     laptop.group.rotation.set(
       0.025 * idle + pointerSmooth.y * 0.025 * idle,
-      -0.27 * (1 - align) + pointerSmooth.x * 0.045 * idle,
-      -0.035 * (1 - align),
+      (portrait ? -0.16 : -0.27) * (1 - align) + pointerSmooth.x * 0.045 * idle,
+      (portrait ? -0.018 : -0.035) * (1 - align),
     );
     laptop.lid.rotation.x = -0.13 * (1 - align);
     laptop.group.updateMatrixWorld(true);
@@ -307,10 +320,9 @@ export function mountSkyfold({ host, world, slot, progress, landscape, onReady, 
     const heightString = `${windowHeight}px`;
     if (screenWindow.style.height !== heightString) screenWindow.style.height = heightString;
     if (digital.style.height !== heightString) digital.style.height = heightString;
-    screenWindow.style.setProperty(
-      '--screen-top',
-      `${34 + ((height <= 800 ? 95 : 110) - 34) * open}px`,
-    );
+    const screenTop =
+      width <= 650 ? (height <= 740 ? 92 : 102) : !portrait && height <= 800 ? 95 : 110;
+    screenWindow.style.setProperty('--screen-top', `${34 + (screenTop - 34) * open}px`);
     screenWindow.dataset.entering = p > 0.18 ? 'true' : 'false';
     offset
       .set(0, (-(windowHeight - originalHeight) * scale) / 2, 0)
@@ -337,7 +349,8 @@ export function mountSkyfold({ host, world, slot, progress, landscape, onReady, 
     terrain.visible = p < 0.82;
     laptop.arc.visible = p < 0.82;
     terrainMat.opacity = 0.6 * (1 - smooth(0.65, 0.88, p));
-    clouds.update(time, 1 - smooth(0.3, 0.68, p), p < 0.3 ? 14 : p < 0.5 ? 10 : 8, cloudPointer);
+    const cloudSteps = portrait ? (p < 0.35 ? 9 : 6) : p < 0.3 ? 14 : p < 0.5 ? 10 : 8;
+    clouds.update(time, 1 - smooth(0.3, 0.68, p), cloudSteps, cloudPointer);
     if (frameCount % 15 === 0)
       host.dataset.cloudResponse = `${cloudPointer.x.toFixed(3)},${cloudPointer.y.toFixed(3)},${cloudPointer.z.toFixed(3)}`;
     if (samples % 30 === 0) {

@@ -99,6 +99,7 @@ with sync_playwright() as p:
     # Lightweight clouds respond to a mouse, while real touch retains native scroll.
     context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
     mobile=context.new_page();mobile.on('pageerror',lambda e:errors.append(str(e)))
+    mobile.add_init_script('Object.defineProperty(navigator,"hardwareConcurrency",{value:2})')
     mobile.goto(BASE,wait_until='networkidle')
     expect(mobile.locator('html')).to_have_attribute('data-startup','ready',timeout=15000)
     veil=mobile.locator('.skyfold-cloud-veil')

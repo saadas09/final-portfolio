@@ -13,9 +13,9 @@ export default function useJourneyHandoffs(section, enabled) {
     const media = gsap.matchMedia();
 
     media.add(
-      { desktop: '(min-width: 901px) and (min-height: 660px)', any: 'all' },
+      { cover: '(min-width: 340px) and (min-height: 650px)', any: 'all' },
       ({ conditions }) => {
-        const desktop = conditions.desktop;
+        const cover = conditions.cover;
         const intro = gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
@@ -52,7 +52,7 @@ export default function useJourneyHandoffs(section, enabled) {
             0.41,
           );
 
-        if (desktop) {
+        if (cover) {
           // The incoming page moves in normal flow while the outgoing page stays
           // behind it. Zero pin spacing keeps the cover continuous at both ends.
           gsap.to(experience.querySelector('.journey-page'), {
@@ -75,8 +75,8 @@ export default function useJourneyHandoffs(section, enabled) {
           defaults: { ease: 'none' },
           scrollTrigger: {
             trigger: skills,
-            start: desktop ? 'top 64%' : 'top 93%',
-            end: desktop ? 'top top' : 'top 38%',
+            start: cover ? 'top 64%' : 'top 93%',
+            end: cover ? 'top top' : 'top 38%',
             scrub: true,
           },
         });

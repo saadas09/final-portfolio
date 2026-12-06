@@ -25,7 +25,7 @@ export function createTunnelExit(viewport, staticMode) {
     distance = staticMode ? 0 : Number.parseFloat(getComputedStyle(probe).height);
     width = viewport.clientWidth;
     height = viewport.closest('.skyfold-screen-window')
-      ? innerHeight
+      ? document.querySelector('.skyfold-viewport').clientHeight
       : Number.parseFloat(getComputedStyle(viewport).height);
     aboutHeight = Number.parseFloat(getComputedStyle(about).height);
     // Match the final outer rectangle in the supplied 1280 x 720 film,

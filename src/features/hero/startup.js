@@ -60,7 +60,7 @@ function bounded(promise) {
 }
 
 export function prepareLandscape(
-  src = matchMedia('(max-width:650px)').matches
+  src = matchMedia('(max-width:999px)').matches
     ? '/studio/rocky-mountain-mobile.webp'
     : '/studio/rocky-mountain.webp',
 ) {

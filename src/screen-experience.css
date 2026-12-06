@@ -370,6 +370,9 @@
   height: 100%;
   padding-top: var(--screen-top, 34px);
 }
+.skyfold-screen-window[data-compact='true'] :is(.tunnel-masthead, .tunnel-footer) {
+  opacity: var(--screen-chrome, 0);
+}
 .skyfold-screen-window {
   background: #111518;
 }

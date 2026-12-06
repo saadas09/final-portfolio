@@ -102,7 +102,7 @@ export default function useTunnelJourney(viewportRef, staticMode) {
           ? Number.parseFloat(getComputedStyle(section).height) -
               Number.parseFloat(getComputedStyle(viewport).height) -
               exit.distance
-          : (screens - 1) * innerHeight,
+          : (screens - 1) * hero.querySelector('.skyfold-viewport').clientHeight,
       );
       enhanced = hero.classList.contains('is-enhanced');
       lastProgress = -1;

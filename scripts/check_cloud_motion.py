@@ -11,6 +11,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome',headless=True)
     for width,height in [(1440,1000),(390,844)]:
         page=browser.new_page(viewport={'width':width,'height':height})
+        if width<1000:page.add_init_script('Object.defineProperty(navigator,"hardwareConcurrency",{value:2})')
         page.goto(BASE,wait_until='networkidle')
         expect(page.locator('html')).to_have_attribute('data-startup','ready',timeout=15000)
         if width>999:

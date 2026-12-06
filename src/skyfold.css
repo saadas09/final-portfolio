@@ -316,6 +316,32 @@
     height: auto;
     min-height: 100svh;
   }
+
+  .skyfold-hero.is-enhanced {
+    height: 154svh;
+    min-height: 0;
+  }
+  .skyfold-hero.is-enhanced .skyfold-viewport {
+    min-height: 0;
+  }
+  .skyfold-copy {
+    top: clamp(58px, 10svh, 105px);
+  }
+  .skyfold-copy h1 {
+    font-size: clamp(29px, 8.1vw, 57px);
+  }
+}
+@media (max-width: 650px) and (max-height: 740px) {
+  .skyfold-copy > .eyebrow {
+    margin-top: 12px;
+  }
+  .skyfold-copy h1 {
+    margin-block: 10px;
+  }
+  .skyfold-copy .button,
+  .skyfold-copy > a {
+    margin-top: 10px;
+  }
 }
 /* The projected intro changes parents; browser anchoring must not move the camera. */
 .skyfold-hero,

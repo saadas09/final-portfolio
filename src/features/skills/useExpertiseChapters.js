@@ -12,9 +12,9 @@ export default function useExpertiseChapters(rail, enabled, setActive) {
     const media = gsap.matchMedia();
 
     media.add(
-      { desktop: '(min-width: 901px) and (min-height: 660px)', base: 'all' },
+      { cover: '(min-width: 340px) and (min-height: 650px)', base: 'all' },
       ({ conditions }) => {
-        const layered = enabled && conditions.desktop;
+        const layered = enabled && conditions.cover;
         const measure = () => {
           // Measure their natural size, then use the same frame for every page.
           element.style.removeProperty('--expertise-page-height');
@@ -22,7 +22,7 @@ export default function useExpertiseChapters(rail, enabled, setActive) {
           element.style.setProperty('--expertise-page-height', `${height}px`);
           element.style.setProperty(
             '--expertise-pin-top',
-            `${Math.min(84, innerHeight - height - 24)}px`,
+            `${Math.min(matchMedia('(max-width: 760px)').matches ? 116 : 84, innerHeight - height - 24)}px`,
           );
         };
         if (layered) {

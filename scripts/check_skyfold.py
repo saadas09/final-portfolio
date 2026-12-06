@@ -34,7 +34,7 @@ with sync_playwright() as p:
  assert len(downloads)==6
  for width in [320,390,768,1024,1440,1920]:
   page.set_viewport_size({'width':width,'height':1000});page.wait_for_timeout(350);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
- page.set_viewport_size({'width':390,'height':844});page.evaluate('scrollTo({top:0,behavior:"instant"})');page.wait_for_timeout(300);expect(page.locator('.skyfold-hero')).to_have_class('skyfold-hero is-fallback');assert page.locator('canvas.skyfold-webgl').count()==0;page.screenshot(path=str(out/'final-mobile.png'))
+ page.set_viewport_size({'width':390,'height':844});page.evaluate('scrollTo({top:0,behavior:"instant"})');page.wait_for_timeout(300);expect(page.locator('.skyfold-hero')).to_have_class('skyfold-hero is-enhanced');assert page.locator('canvas.skyfold-webgl').count()==1;page.screenshot(path=str(out/'final-mobile.png'))
  page.get_by_role('button',name='Open menu',exact=True).click();page.locator('.editorial-menu a[href="#resumes"]').click();expect(page.get_by_role('button',name='Open menu',exact=True)).to_have_attribute('aria-expanded','false')
  page.set_viewport_size({'width':1440,'height':1000});page.emulate_media(reduced_motion='reduce');page.evaluate('scrollTo({top:0,behavior:"instant"})');page.wait_for_timeout(500);assert page.locator('canvas').count()==0;assert page.locator('.skyfold-world-slot > #portfolio-world').count()==1
  assert page.locator('.skyfold-digital-intro').get_attribute('data-identity')=='same-screen';assert world.get_attribute('data-identity')=='original-live-site';assert not errors,errors

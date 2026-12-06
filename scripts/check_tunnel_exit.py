@@ -20,7 +20,7 @@ with sync_playwright() as p:
  for width,height in [(1440,1000),(390,844),(320,667),(768,900),(1024,768)]:
   page.evaluate('scrollTo({top:0,behavior:"instant"})');page.wait_for_timeout(150)
   page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(350)
-  expect(page.locator('.skyfold-hero')).to_have_class(re.compile('is-enhanced' if width>=1000 else 'is-fallback'),timeout=60000)
+  expect(page.locator('.skyfold-hero')).to_have_class(re.compile('is-enhanced'),timeout=60000)
   g=geometry(page)
   print('viewport',width,height,flush=True)
   assert 180<=g['exit']<=280,g

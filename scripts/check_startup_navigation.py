@@ -114,7 +114,8 @@ async def main():
             await expect(q.locator('#portfolio-loader')).to_be_visible()
             await expect(q.locator('html')).to_have_attribute('data-startup','ready',timeout=12000)
             await expect(q.locator('#portfolio-loader')).to_have_count(0)
-            await expect(q.locator('.skyfold-hero')).to_have_class('skyfold-hero is-fallback')
+            expected = 'is-enhanced' if name in ('mobile','small-phone') else 'is-fallback'
+            await expect(q.locator('.skyfold-hero')).to_have_class('skyfold-hero '+expected)
             assert await q.evaluate('document.documentElement.scrollWidth<=innerWidth')
             await q.get_by_role('button',name='Open menu',exact=True).click()
             await q.locator('.editorial-menu a[href="#projects"]').click()
@@ -124,7 +125,7 @@ async def main():
             await c.close()
         print('PASS: mobile, small phone, reduced motion, unavailable WebGL and Save Data',flush=True)
 
-        c=await browser.new_context(viewport={'width':390,'height':844})
+        c=await browser.new_context(viewport={'width':390,'height':580})
         q=await c.new_page()
         await q.route('**/architectural-tunnel-poster.webp',delay_poster)
         await q.route('**/assets/engine-*.js',delay_engine)

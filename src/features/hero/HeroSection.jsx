@@ -7,11 +7,12 @@ import TunnelFilm from './TunnelFilm';
 import { scrollToPosition } from './scrollToPosition';
 import { prepareLandscape, scenePending, sceneReady } from './startup';
 
+const sceneMedia = '(min-width:320px) and (min-height:601px)';
 const canEnhance = (enabled) =>
   enabled &&
-  matchMedia('(min-width:1000px) and (min-height:601px)').matches &&
+  matchMedia(sceneMedia).matches &&
   !navigator.connection?.saveData &&
-  !(navigator.hardwareConcurrency <= 4);
+  !(navigator.hardwareConcurrency <= (matchMedia('(max-width:999px)').matches ? 2 : 4));
 gsap.registerPlugin(ScrollTrigger);
 export default function HeroSection({ worldRef, worldSlotRef }) {
   const root = useRef(null),
@@ -25,7 +26,7 @@ export default function HeroSection({ worldRef, worldSlotRef }) {
       cleanup = () => {},
       trigger,
       deadline,
-      media = matchMedia('(min-width:1000px) and (min-height:601px)'),
+      media = matchMedia(sceneMedia),
       generation = 0;
     const start = async () => {
       const run = ++generation;
@@ -56,7 +57,7 @@ export default function HeroSection({ worldRef, worldSlotRef }) {
 
       try {
         const { mountSkyfold } = await import('./skyfold/engine');
-        const landscape = await prepareLandscape('/studio/rocky-mountain.webp');
+        const landscape = await prepareLandscape();
         if (disposed || run !== generation || !media.matches) return;
         cleanup = mountSkyfold({
           host: host.current,
@@ -84,7 +85,7 @@ export default function HeroSection({ worldRef, worldSlotRef }) {
         trigger = ScrollTrigger.create({
           trigger: root.current,
           start: 'top top',
-          end: 'bottom bottom',
+          end: () => `+=${root.current.offsetHeight - host.current.clientHeight}`,
           scrub: true,
           onUpdate: (self) => {
             progress.current = self.progress;
@@ -111,9 +112,8 @@ export default function HeroSection({ worldRef, worldSlotRef }) {
     };
   }, [enabled, worldRef, worldSlotRef]);
   const enter = () => {
-    const destination = ready
-      ? root.current.offsetTop + root.current.offsetHeight - innerHeight + 2
-      : worldSlotRef.current.offsetTop;
+    const destination =
+      worldSlotRef.current.getBoundingClientRect().top + scrollY + (ready ? 2 : 0);
     scrollToPosition(destination, enabled ? 280 : 0);
   };
   return (
